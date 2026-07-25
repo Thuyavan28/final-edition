@@ -1,0 +1,283 @@
+{
+  "xgboost": {
+    "accuracy": 0.9666666666666667,
+    "balanced_accuracy": 0.8876543209876543,
+    "precision": 0.8658536585365854,
+    "recall": 0.7888888888888889,
+    "f1": 0.8255813953488372,
+    "f2": 0.8031674208144797,
+    "roc_auc": 0.9717695473251029,
+    "pr_auc": 0.8763736599522535,
+    "false_positive_rate": 0.013580246913580247,
+    "false_negative_rate": 0.2111111111111111,
+    "specificity": 0.9864197530864197,
+    "threshold": 0.21999999999999997,
+    "confusion_matrix": {
+      "tn": 799,
+      "fp": 11,
+      "fn": 19,
+      "tp": 71
+    }
+  },
+  "autoencoder": {
+    "accuracy": 0.9111111111111111,
+    "balanced_accuracy": 0.817283950617284,
+    "precision": 0.5431034482758621,
+    "recall": 0.7,
+    "f1": 0.6116504854368932,
+    "f2": 0.6617647058823529,
+    "roc_auc": 0.892565157750343,
+    "pr_auc": 0.7267847009981971,
+    "false_positive_rate": 0.0654320987654321,
+    "false_negative_rate": 0.3,
+    "specificity": 0.9345679012345679,
+    "threshold": 0.145,
+    "confusion_matrix": {
+      "tn": 757,
+      "fp": 53,
+      "fn": 27,
+      "tp": 63
+    }
+  },
+  "graph": {
+    "accuracy": 0.8644444444444445,
+    "balanced_accuracy": 0.8407407407407408,
+    "precision": 0.4101123595505618,
+    "recall": 0.8111111111111111,
+    "f1": 0.5447761194029851,
+    "f2": 0.6784386617100372,
+    "roc_auc": 0.9127434842249658,
+    "pr_auc": 0.7584735974489291,
+    "false_positive_rate": 0.12962962962962962,
+    "false_negative_rate": 0.18888888888888888,
+    "specificity": 0.8703703703703703,
+    "threshold": 0.32499999999999996,
+    "confusion_matrix": {
+      "tn": 705,
+      "fp": 105,
+      "fn": 17,
+      "tp": 73
+    }
+  },
+  "classical_svm": {
+    "accuracy": 0.8933333333333333,
+    "balanced_accuracy": 0.9061728395061729,
+    "precision": 0.48255813953488375,
+    "recall": 0.9222222222222223,
+    "f1": 0.6335877862595419,
+    "f2": 0.7800751879699248,
+    "roc_auc": 0.9324211248285323,
+    "pr_auc": 0.6779836925489382,
+    "false_positive_rate": 0.10987654320987654,
+    "false_negative_rate": 0.07777777777777778,
+    "specificity": 0.8901234567901235,
+    "threshold": 0.3,
+    "confusion_matrix": {
+      "tn": 721,
+      "fp": 89,
+      "fn": 7,
+      "tp": 83
+    }
+  },
+  "quantum": {
+    "accuracy": 0.8744444444444445,
+    "balanced_accuracy": 0.8808641975308642,
+    "precision": 0.4371584699453552,
+    "recall": 0.8888888888888888,
+    "f1": 0.5860805860805861,
+    "f2": 0.7366482504604052,
+    "roc_auc": 0.9316941015089164,
+    "pr_auc": 0.5696675252702814,
+    "false_positive_rate": 0.1271604938271605,
+    "false_negative_rate": 0.1111111111111111,
+    "specificity": 0.8728395061728395,
+    "threshold": 0.43999999999999995,
+    "confusion_matrix": {
+      "tn": 707,
+      "fp": 103,
+      "fn": 10,
+      "tp": 80
+    }
+  },
+  "rules": {
+    "accuracy": 0.9644444444444444,
+    "balanced_accuracy": 0.8518518518518519,
+    "precision": 0.9142857142857143,
+    "recall": 0.7111111111111111,
+    "f1": 0.8,
+    "f2": 0.7441860465116279,
+    "roc_auc": 0.9488751714677641,
+    "pr_auc": 0.8277707426425192,
+    "false_positive_rate": 0.007407407407407408,
+    "false_negative_rate": 0.28888888888888886,
+    "specificity": 0.9925925925925926,
+    "threshold": 0.31499999999999995,
+    "confusion_matrix": {
+      "tn": 804,
+      "fp": 6,
+      "fn": 26,
+      "tp": 64
+    }
+  },
+  "core_fusion": {
+    "accuracy": 0.9744444444444444,
+    "balanced_accuracy": 0.8870370370370371,
+    "precision": 0.958904109589041,
+    "recall": 0.7777777777777778,
+    "f1": 0.8588957055214724,
+    "f2": 0.8083140877598153,
+    "roc_auc": 0.9612208504801096,
+    "pr_auc": 0.8764820516707432,
+    "false_positive_rate": 0.003703703703703704,
+    "false_negative_rate": 0.2222222222222222,
+    "specificity": 0.9962962962962963,
+    "threshold": 0.71,
+    "confusion_matrix": {
+      "tn": 807,
+      "fp": 3,
+      "fn": 20,
+      "tp": 70
+    }
+  },
+  "full_fusion": {
+    "accuracy": 0.9744444444444444,
+    "balanced_accuracy": 0.8870370370370371,
+    "precision": 0.958904109589041,
+    "recall": 0.7777777777777778,
+    "f1": 0.8588957055214724,
+    "f2": 0.8083140877598153,
+    "roc_auc": 0.9680658436213991,
+    "pr_auc": 0.8877104142122965,
+    "false_positive_rate": 0.003703703703703704,
+    "false_negative_rate": 0.2222222222222222,
+    "specificity": 0.9962962962962963,
+    "threshold": 0.8649999999999999,
+    "confusion_matrix": {
+      "tn": 807,
+      "fp": 3,
+      "fn": 20,
+      "tp": 70
+    }
+  },
+  "shadow_fusion": {
+    "accuracy": 0.9744444444444444,
+    "balanced_accuracy": 0.8870370370370371,
+    "precision": 0.958904109589041,
+    "recall": 0.7777777777777778,
+    "f1": 0.8588957055214724,
+    "f2": 0.8083140877598153,
+    "roc_auc": 0.9681069958847737,
+    "pr_auc": 0.8795981680868752,
+    "false_positive_rate": 0.003703703703703704,
+    "false_negative_rate": 0.2222222222222222,
+    "specificity": 0.9962962962962963,
+    "threshold": 0.8649999999999999,
+    "confusion_matrix": {
+      "tn": 807,
+      "fp": 3,
+      "fn": 20,
+      "tp": 70
+    }
+  },
+  "fusion": {
+    "accuracy": 0.9744444444444444,
+    "balanced_accuracy": 0.8870370370370371,
+    "precision": 0.958904109589041,
+    "recall": 0.7777777777777778,
+    "f1": 0.8588957055214724,
+    "f2": 0.8083140877598153,
+    "roc_auc": 0.9681069958847737,
+    "pr_auc": 0.8795981680868752,
+    "false_positive_rate": 0.003703703703703704,
+    "false_negative_rate": 0.2222222222222222,
+    "specificity": 0.9962962962962963,
+    "threshold": 0.8649999999999999,
+    "confusion_matrix": {
+      "tn": 807,
+      "fp": 3,
+      "fn": 20,
+      "tp": 70
+    }
+  },
+  "fraud_type_classifier": {
+    "accuracy": 0.9444444444444444,
+    "macro_f1": 0.8923668923668924,
+    "classes": [
+      "ACCOUNT_TAKEOVER",
+      "CARD_FRAUD",
+      "IDENTITY_THEFT",
+      "MERCHANT_FRAUD",
+      "MONEY_MULE",
+      "UPI_FRAUD"
+    ],
+    "test_rows": 90
+  },
+  "dataset": {
+    "name": "QuantumBank Synthetic Banking Dataset v3",
+    "basis": "1,600 uploaded MVP records plus controlled scenarios derived from the supplied business rules",
+    "external_adapters": [
+      "PaySim",
+      "Kaggle Credit Card Fraud"
+    ],
+    "rows": 6000,
+    "fraud_rows": 601,
+    "fraud_rate": 0.10016666666666667,
+    "uploaded_rows_retained": 1600,
+    "augmented_rows": 4400,
+    "train_rows": 4200,
+    "validation_rows": 900,
+    "test_rows": 900,
+    "class_imbalance_strategy": "stratified splits, class-weighted classifiers, fraud-enriched quantum/SVM samples; no OTP/biometric target leakage"
+  },
+  "fusion_design": {
+    "method": "two-stage weighted stacking meta-learner",
+    "core_order": [
+      "xgboost",
+      "autoencoder",
+      "graph",
+      "rules"
+    ],
+    "full_order": [
+      "xgboost",
+      "autoencoder",
+      "graph",
+      "classical_svm",
+      "quantum",
+      "rules"
+    ],
+    "core_weights": {
+      "xgboost": 0.4343181267651882,
+      "autoencoder": 0.0763823231090051,
+      "graph": 0.14842707204634892,
+      "rules": 0.3408724780794578
+    },
+    "full_weights": {
+      "xgboost": 0.3808337764937193,
+      "autoencoder": 0.01388423145917182,
+      "graph": 0.0974719786248941,
+      "classical_svm": 0.1691647390185035,
+      "quantum": 0.1844349008088513,
+      "rules": 0.15421037359486
+    },
+    "shadow_invocation_rate": 0.23444444444444446,
+    "shadow_trigger": "QSVC runs only for model disagreement, ambiguous core risk, or very-high-value transactions"
+  },
+  "policy_thresholds": {
+    "medium": 0.3,
+    "high": 0.75,
+    "critical": 0.9
+  },
+  "decision_threshold": 0.8649999999999999,
+  "trained_at": "2026-07-24T18:29:36.620087+00:00",
+  "latency": {
+    "measured_local_classical_ms_per_transaction": 0.4146780700011732,
+    "measured_local_with_quantum_ms_per_transaction": 0.6843238200008273,
+    "target_sla_ms": {
+      "rule_engine": 5,
+      "classical_pipeline": 45,
+      "decision": 5,
+      "llm_async": 2000
+    },
+    "disclosure": "Local single-process benchmark; not a production load test."
+  }
+}

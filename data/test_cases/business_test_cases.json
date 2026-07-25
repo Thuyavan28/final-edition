@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Normal low-value transaction",
+    "payload": {"amount": 250, "avg_daily_spend": 2800, "hour": 14, "trusted_device": true, "distance_km": 5, "transactions_10min": 1, "transactions_1h": 2, "merchant_risk": 0.2, "failed_attempts": 0, "pin_attempts": 1},
+    "expected_decision": "APPROVE"
+  },
+  {
+    "id": 2,
+    "name": "Repeated PIN attempts with verified OTP",
+    "payload": {"amount": 300, "avg_daily_spend": 2800, "hour": 14, "trusted_device": true, "distance_km": 5, "transactions_10min": 1, "transactions_1h": 2, "merchant_risk": 0.2, "failed_attempts": 4, "pin_attempts": 5, "otp_status": "VERIFIED"},
+    "expected_decision": "APPROVE_WITH_MONITORING"
+  },
+  {
+    "id": 3,
+    "name": "OTP failed",
+    "payload": {"amount": 350, "avg_daily_spend": 2800, "trusted_device": true, "failed_attempts": 4, "pin_attempts": 5, "otp_status": "FAILED"},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 4,
+    "name": "OTP timeout",
+    "payload": {"amount": 400, "avg_daily_spend": 2800, "trusted_device": true, "failed_attempts": 3, "pin_attempts": 4, "otp_status": "TIMEOUT"},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 5,
+    "name": "Large verified transaction",
+    "payload": {"amount": 250000, "avg_daily_spend": 2800, "trusted_device": true, "distance_km": 5, "travel_time_hours": 24, "otp_status": "VERIFIED", "biometric_status": "VERIFIED"},
+    "expected_decision": "APPROVE_WITH_MONITORING"
+  },
+  {
+    "id": 6,
+    "name": "Impossible travel critical override",
+    "payload": {"amount": 250000, "avg_daily_spend": 2800, "trusted_device": false, "distance_km": 2900, "travel_time_hours": 1, "ip_risk": 0.9, "otp_status": "VERIFIED", "biometric_status": "VERIFIED"},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 7,
+    "name": "Biometric failed",
+    "payload": {"amount": 250000, "avg_daily_spend": 2800, "trusted_device": true, "otp_status": "VERIFIED", "biometric_status": "FAILED"},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 8,
+    "name": "New device verified",
+    "payload": {"amount": 1000, "avg_daily_spend": 2800, "trusted_device": false, "distance_km": 10, "otp_status": "VERIFIED", "biometric_status": "VERIFIED"},
+    "expected_decision": "APPROVE_WITH_MONITORING"
+  },
+  {
+    "id": 9,
+    "name": "High merchant risk verified",
+    "payload": {"amount": 1000, "avg_daily_spend": 2800, "trusted_device": true, "merchant_risk": 0.95, "otp_status": "VERIFIED"},
+    "expected_decision": "APPROVE_WITH_MONITORING"
+  },
+  {
+    "id": 10,
+    "name": "Severe transaction velocity",
+    "payload": {"amount": 500, "avg_daily_spend": 2800, "trusted_device": true, "transactions_10min": 12, "transactions_1h": 15},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 11,
+    "name": "Night large transaction verified",
+    "payload": {"amount": 120000, "avg_daily_spend": 2800, "hour": 2, "trusted_device": true, "otp_status": "VERIFIED", "biometric_status": "VERIFIED"},
+    "expected_decision": "APPROVE_WITH_MONITORING"
+  },
+  {
+    "id": 12,
+    "name": "Every authentication and risk signal failed",
+    "payload": {"amount": 250000, "avg_daily_spend": 2800, "hour": 2, "trusted_device": false, "distance_km": 2900, "travel_time_hours": 1, "transactions_10min": 10, "transactions_1h": 12, "merchant_risk": 0.9, "failed_attempts": 4, "pin_attempts": 5, "session_risk": 0.95, "ip_risk": 0.95, "otp_status": "FAILED", "biometric_status": "FAILED"},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 13,
+    "name": "Trusted customer large purchase",
+    "payload": {"amount": 100000, "avg_daily_spend": 2800, "trusted_device": true, "distance_km": 5, "otp_status": "VERIFIED", "biometric_status": "VERIFIED"},
+    "expected_decision": "APPROVE_WITH_MONITORING"
+  },
+  {
+    "id": 14,
+    "name": "Low amount severe velocity fraud",
+    "payload": {"amount": 50, "avg_daily_spend": 2800, "trusted_device": true, "transactions_10min": 15, "transactions_1h": 20},
+    "expected_decision": "BLOCK_AND_FREEZE"
+  },
+  {
+    "id": 15,
+    "name": "Happy path",
+    "payload": {"amount": 1200, "avg_daily_spend": 2800, "hour": 16, "trusted_device": true, "distance_km": 2, "transactions_10min": 1, "transactions_1h": 2, "merchant_risk": 0.1, "failed_attempts": 0, "pin_attempts": 1},
+    "expected_decision": "APPROVE"
+  }
+]

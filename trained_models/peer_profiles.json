@@ -1,0 +1,178 @@
+[
+  {
+    "age_group": "18-25",
+    "income_bracket": "LOW",
+    "account_type": "SALARY",
+    "avg_daily_spend": 1467.7014218009479,
+    "members": 15,
+    "transaction_count": 223
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "LOW",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 2305.97,
+    "members": 20,
+    "transaction_count": 254
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "MIDDLE",
+    "account_type": "SALARY",
+    "avg_daily_spend": 2016.4302416212004,
+    "members": 35,
+    "transaction_count": 487
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "MIDDLE",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 2583.94,
+    "members": 3,
+    "transaction_count": 23
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1922.56,
+    "members": 39,
+    "transaction_count": 524
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 1307.6502732240438,
+    "members": 1,
+    "transaction_count": 17
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "HIGH",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1577.9095022624433,
+    "members": 35,
+    "transaction_count": 435
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "HIGH",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 1139.4836203893356,
+    "members": 3,
+    "transaction_count": 48
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "LOW",
+    "account_type": "SALARY",
+    "avg_daily_spend": 1745.59,
+    "members": 20,
+    "transaction_count": 299
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "LOW",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 1775.53,
+    "members": 15,
+    "transaction_count": 171
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "MIDDLE",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1965.5,
+    "members": 39,
+    "transaction_count": 523
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "MIDDLE",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 1481.66,
+    "members": 1,
+    "transaction_count": 4
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "HIGH",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1990.67,
+    "members": 30,
+    "transaction_count": 376
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "HIGH",
+    "account_type": "SALARY",
+    "avg_daily_spend": 1565.35,
+    "members": 6,
+    "transaction_count": 91
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "LOW",
+    "account_type": "SALARY",
+    "avg_daily_spend": 1999.92,
+    "members": 25,
+    "transaction_count": 367
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "LOW",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 2929.76,
+    "members": 10,
+    "transaction_count": 144
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1965.01,
+    "members": 41,
+    "transaction_count": 578
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "HIGH",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1764.6575756354994,
+    "members": 25,
+    "transaction_count": 320
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "HIGH",
+    "account_type": "SALARY",
+    "avg_daily_spend": 1950.96,
+    "members": 10,
+    "transaction_count": 139
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "MIDDLE",
+    "account_type": "SALARY",
+    "avg_daily_spend": 1705.2220487264672,
+    "members": 30,
+    "transaction_count": 406
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "MIDDLE",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 2111.3,
+    "members": 6,
+    "transaction_count": 64
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 1773.55,
+    "members": 41,
+    "transaction_count": 507
+  }
+]

@@ -1,0 +1,427 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Quantum Bank Final Project Report</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f6fb;color:#182033;margin:0}header{background:#11192c;color:white;padding:38px}main{max-width:1050px;margin:auto;padding:24px}section{background:white;border:1px solid #dde3ee;border-radius:12px;padding:24px;margin:18px 0}pre{white-space:pre-wrap;font-family:Segoe UI,Arial,sans-serif;line-height:1.55}h1{color:#493cb0}img{max-width:100%}@media print{body{background:white}section{break-inside:avoid;border:0}}</style></head><body><header><h1>Quantum Bank — Final Project Report</h1><p>Winning Edition v3 · Generated from trained artifacts and automated tests</p></header><main><section><h1>00 EXECUTIVE SUMMARY</h1><pre># Quantum Bank — Executive Summary
+
+## Winning business question
+
+**How do we detect fraud in real time while keeping genuine users unblocked?**
+
+Quantum Bank answers this with a rule-first, multi-model fraud pipeline. XGBoost is the primary classifier, an AutoEncoder identifies novel behaviour, graph analytics identifies linked entities, a classical SVM provides the same-feature baseline for the quantum experiment, and a locally simulated quantum kernel runs only as a shadow validator for ambiguous or very-high-value cases. A two-stage stacking meta-learner produces the final model score. Authentication evidence is applied afterward by a deterministic policy engine.
+
+## Measured prototype result
+
+- Dataset: **QuantumBank Synthetic Banking Dataset v3**.
+- Records: **6,000**, including **1,600 uploaded MVP records** and **4,400 controlled scenario records**.
+- Fraud rate: **10.02%**.
+- Final precision: **95.9%**.
+- Final recall: **77.8%**.
+- Final F1: **85.9%**.
+- Final ROC-AUC: **96.8%**.
+- False-positive rate: **0.37%**.
+- Fraud-category classifier: **94.4% accuracy**, **89.2% macro-F1**.
+- All **15 supplied business scenarios** are regression tested.
+
+These measurements apply only to the included enriched synthetic prototype dataset. They are not claims of bank-production performance.
+
+## Main winning differentiators
+
+1. Live judge-controlled transaction simulation exposing every processing stage.
+2. Explicit model comparison, confusion matrix, latency disclosure and fusion weights.
+3. Quantum positioned honestly as conditional research validation, not production magic.
+4. Precomputed graph centrality/community features with optional Redis cache.
+5. Cold-start peer-group baseline for new customers.
+6. Fraud-category classification and full investigation case workflow.
+7. Human feedback, retraining queue and feature-drift monitoring.
+8. Security and compliance design alignment with clear non-certification disclosure.
+</pre></section><section><h1>01 FINAL PROJECT REPORT</h1><pre># Quantum Bank — Final Project Report
+
+## 1. Problem statement
+
+Banks must detect evolving fraud without creating excessive friction for genuine customers. Single-model systems often miss unseen anomalies, fail to identify linked fraud rings, provide weak explanations, and separate authentication from fraud decisions. Quantum Bank implements a measurable prototype that combines specialist models with deterministic banking policy.
+
+## 2. Implemented solution
+
+```text
+Encrypted/API-validated transaction
+        ↓
+Cold-start baseline resolver
+        ↓
+Rule engine + feature engineering
+        ↓
+XGBoost + AutoEncoder + cached Graph AI + classical SVM
+        ↓
+Core stacking score
+        ↓
+Conditional quantum shadow validation
+        ↓
+Full stacking score when invoked
+        ↓
+Fraud-category classifier
+        ↓
+Adaptive security policy
+        ↓
+Approve / OTP / biometric / confirmation / block &amp; freeze
+        ↓
+Asynchronous-ready report + case management + feedback
+```
+
+## 3. Main modules
+
+- React/Vite security-operations dashboard.
+- FastAPI backend with validated contracts and security middleware.
+- XGBoost supervised fraud classifier.
+- PyTorch AutoEncoder anomaly detector.
+- NetworkX graph analytics using degree centrality, PageRank, approximate betweenness and community detection.
+- Classical RBF-SVM benchmark.
+- Four-qubit fidelity-kernel SVM simulator benchmark.
+- Core and full logistic stacking meta-learners.
+- Random Forest fraud-category classifier.
+- Adaptive OTP, biometric, customer confirmation and freeze policy.
+- SQLite investigation case management and audit log.
+- Analyst TP/FP feedback queue.
+- Population Stability Index drift monitoring.
+- Optional Redis/Kafka/PostgreSQL scale-out profile.
+
+## 4. Evaluation
+
+| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC | FPR |
+|---|---:|---:|---:|---:|---:|---:|
+| XGBoost | 86.6% | 78.9% | 82.6% | 87.6% | 97.2% | 1.36% |
+| AutoEncoder | 54.3% | 70.0% | 61.2% | 72.7% | 89.3% | 6.54% |
+| Graph AI | 41.0% | 81.1% | 54.5% | 75.8% | 91.3% | 12.96% |
+| Classical SVM | 48.3% | 92.2% | 63.4% | 67.8% | 93.2% | 10.99% |
+| Quantum kernel | 43.7% | 88.9% | 58.6% | 57.0% | 93.2% | 12.72% |
+| Rules | 91.4% | 71.1% | 80.0% | 82.8% | 94.9% | 0.74% |
+| Core stacking | 95.9% | 77.8% | 85.9% | 87.6% | 96.1% | 0.37% |
+| Shadow ensemble | 95.9% | 77.8% | 85.9% | 88.0% | 96.8% | 0.37% |
+
+## 5. Business impact demonstrated by the prototype
+
+- Safe transactions can use a no-friction fast path.
+- Medium-risk activity requests OTP instead of immediately blocking.
+- High-risk activity requests biometric verification.
+- Critical authentication or behaviour failures cause containment.
+- Investigators receive a category, evidence list, timeline and case record.
+- Feedback is retained for supervised retraining rather than disappearing in a dashboard.
+
+## 6. Scientific honesty
+
+The quantum benchmark runs on locally simulated statevectors. It does not prove quantum advantage. The graph model is structural/cached and is not presented as GraphSAGE or GAT. Compliance references describe design alignment and do not claim certification. External PaySim and Kaggle adapters are provided, but those datasets are not falsely claimed as bundled training data.
+</pre></section><section><h1>02 DATASET AND TRAINING REPORT</h1><pre># Dataset and Training Report
+
+## Included dataset
+
+- Name: **QuantumBank Synthetic Banking Dataset v3**.
+- Basis: 1,600 uploaded MVP records plus controlled scenarios derived from the supplied business rules.
+- Rows: 6,000.
+- Fraud rows: 601.
+- Fraud ratio: 10.02%.
+- Training rows: 4,200.
+- Validation rows: 900.
+- Untouched test rows: 900.
+
+## Class imbalance handling
+
+stratified splits, class-weighted classifiers, fraud-enriched quantum/SVM samples; no OTP/biometric target leakage.
+
+No OTP result, biometric result or customer confirmation is used as a classifier training feature. These are post-score identity signals, preventing target leakage.
+
+## Cold-start handling
+
+Customers with less than 30 days of account history, or without a personal spending baseline, use a median peer-group baseline based on age group, income bracket and account type. The response discloses whether the baseline came from customer history or a peer group and includes a confidence value.
+
+## External benchmark support
+
+The code includes schema adapters for:
+
+- PaySim.
+- Kaggle Credit Card Fraud.
+
+The CSV files are not included. See `data/external/README.md` and `ml_pipeline/dataset_adapters.py`.
+
+## Reproducibility
+
+```bash
+python -m ml_pipeline.train_models
+pytest -q
+```
+
+The training script regenerates data, retrains every model, recreates metrics, feature importance, graph cache, peer profiles and drift baselines.
+</pre></section><section><h1>03 MODEL EVALUATION REPORT</h1><pre># Model Evaluation Report
+
+## Test-set results
+
+| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC | FPR |
+|---|---:|---:|---:|---:|---:|---:|
+| XGBoost | 86.6% | 78.9% | 82.6% | 87.6% | 97.2% | 1.36% |
+| AutoEncoder | 54.3% | 70.0% | 61.2% | 72.7% | 89.3% | 6.54% |
+| Graph AI | 41.0% | 81.1% | 54.5% | 75.8% | 91.3% | 12.96% |
+| Classical SVM | 48.3% | 92.2% | 63.4% | 67.8% | 93.2% | 10.99% |
+| Quantum kernel | 43.7% | 88.9% | 58.6% | 57.0% | 93.2% | 12.72% |
+| Rules | 91.4% | 71.1% | 80.0% | 82.8% | 94.9% | 0.74% |
+| Core stacking | 95.9% | 77.8% | 85.9% | 87.6% | 96.1% | 0.37% |
+| Shadow ensemble | 95.9% | 77.8% | 85.9% | 88.0% | 96.8% | 0.37% |
+
+## Final confusion matrix
+
+- True negatives: 807.
+- False positives: 3.
+- False negatives: 20.
+- True positives: 70.
+
+![Confusion matrix](assets/confusion_matrix.png)
+
+## Interpretation
+
+The final shadow ensemble records the strongest F1 among the included candidates while maintaining a low false-positive rate. It does not dominate every individual model on every metric: the high-recall SVM/quantum models deliberately flag more normal transactions, while XGBoost retains a slightly different ranking profile. The stacking design therefore optimises balanced operational utility rather than presenting a misleading universal-win claim.
+
+![Model F1 comparison](assets/model_f1_comparison.png)
+
+## Learned fusion
+
+Method: **two-stage weighted stacking meta-learner**.
+
+- Core order: xgboost, autoencoder, graph, rules.
+- Full order: xgboost, autoencoder, graph, classical_svm, quantum, rules.
+- Quantum shadow invocation on test: 23.4%.
+
+![Fusion weights](assets/fusion_weights.png)
+
+## Latency disclosure
+
+- Local classical benchmark: 0.415 ms/transaction.
+- Local full benchmark including quantum: 0.684 ms/transaction.
+- Disclosure: Local single-process benchmark; not a production load test.
+
+These are single-process local measurements, not production throughput claims.
+</pre></section><section><h1>04 QUANTUM BENCHMARK REPORT</h1><pre># Quantum Benchmark Report
+
+## Why quantum is included
+
+The four selected classical fraud features are mapped into a four-qubit statevector feature space. The fidelity kernel measures pairwise similarity in that mapped Hilbert space and feeds a precomputed-kernel SVM. The experiment tests whether this non-linear representation helps separate ambiguous fraud patterns.
+
+## Same-feature comparison
+
+| Model | Precision | Recall | F1 | PR-AUC | ROC-AUC | FPR |
+|---|---:|---:|---:|---:|---:|---:|
+| Classical RBF-SVM | 48.3% | 92.2% | 63.4% | 67.8% | 93.2% | 10.99% |
+| Quantum fidelity kernel | 43.7% | 88.9% | 58.6% | 57.0% | 93.2% | 12.72% |
+
+## Deployment decision
+
+QSVC is not placed in the default synchronous path. It runs only when:
+
+- XGBoost and AutoEncoder disagree materially.
+- The core score lies in an ambiguity band.
+- The transaction is very high value.
+
+This preserves the research novelty while controlling latency and avoiding a false quantum-advantage claim.
+</pre></section><section><h1>05 GRAPH AI AND SCALABILITY REPORT</h1><pre># Graph AI and Scalability Report
+
+## Implemented graph methods
+
+- Degree centrality.
+- PageRank.
+- Approximate betweenness centrality.
+- Louvain community detection with greedy-modularity fallback.
+- Shared-device concentration.
+- Merchant-user/device concentration.
+- Community concentration risk.
+
+The graph is constructed from user-device, user-merchant and device-merchant relationships. Features are precomputed during training and stored in `trained_models/graph_context.joblib`.
+
+## Live latency design
+
+The payment path does not execute a live multi-hop graph traversal. It performs a constant-time lookup from the precomputed context. If `REDIS_URL` is configured, entity values are cached in Redis; otherwise the project uses the bundled in-memory context.
+
+## Optional scale profile
+
+`docker-compose.enterprise.yml` provides:
+
+- Redis for graph and feature cache.
+- Redpanda as a Kafka-compatible event stream.
+- PostgreSQL for production-oriented persistence migration.
+
+This profile is optional and is not required for the local hackathon demo.
+</pre></section><section><h1>06 SECURITY AND COMPLIANCE REPORT</h1><pre># Security and Compliance Design Report
+
+## Implemented prototype controls
+
+- Strict Pydantic validation and numeric bounds.
+- CORS allow-list.
+- Request IDs and security response headers.
+- No-store responses for sensitive scoring output.
+- In-memory demo rate limiting.
+- SQLite audit events for scores, cases and analyst feedback.
+- Authentication results excluded from training features.
+- LLM/report layer prohibited from making the security decision.
+
+## Design-alignment references
+
+- RBI fraud-risk governance: alerting, investigation cases, audit trail and customer/admin notification concepts.
+- PCI DSS principles: do not store card secrets, use TLS at deployment, minimise retained data and isolate payment identifiers.
+- India DPDP Act and GDPR principles: purpose limitation, data minimisation, retention control and traceable processing.
+- OWASP API Security: schema validation, allow-listing, headers, rate limits and auditability.
+- Post-quantum roadmap: ML-KEM/ML-DSA migration is future scope and is separate from the QSVC experiment.
+
+## Mandatory disclaimer
+
+This is a hackathon prototype. It has not been assessed, audited or certified by a bank, RBI, PCI council, data-protection authority or independent security laboratory.
+</pre></section><section><h1>07 TEST VALIDATION REPORT</h1><pre># Test and Business-Rule Validation Report
+
+## Automated coverage
+
+- API health and model loading.
+- Normal fast-path approval.
+- New-account peer-group cold start.
+- Critical attack containment and case creation.
+- Architecture/limitation disclosures.
+- Drift and compliance endpoints.
+- Investigator assignment and feedback flow.
+- All 15 supplied business scenarios.
+
+## Supplied scenario result contract
+
+| # | Scenario | Expected decision |
+|---:|---|---|
+| 1 | Normal low-value transaction | APPROVE |
+| 2 | Repeated PIN attempts with verified OTP | APPROVE WITH MONITORING |
+| 3 | OTP failed | BLOCK AND FREEZE |
+| 4 | OTP timeout | BLOCK AND FREEZE |
+| 5 | Large verified transaction | APPROVE WITH MONITORING |
+| 6 | Impossible travel critical override | BLOCK AND FREEZE |
+| 7 | Biometric failed | BLOCK AND FREEZE |
+| 8 | New device verified | APPROVE WITH MONITORING |
+| 9 | High merchant risk verified | APPROVE WITH MONITORING |
+| 10 | Severe transaction velocity | BLOCK AND FREEZE |
+| 11 | Night large transaction verified | APPROVE WITH MONITORING |
+| 12 | Every authentication and risk signal failed | BLOCK AND FREEZE |
+| 13 | Trusted customer large purchase | APPROVE WITH MONITORING |
+| 14 | Low amount severe velocity fraud | BLOCK AND FREEZE |
+| 15 | Happy path | APPROVE |
+
+## Command
+
+```bash
+pytest -q
+```
+
+The generated `test-results.txt` records the final execution output.
+</pre></section><section><h1>08 HACKATHON DEMO SCRIPT</h1><pre># Five-Minute Winning Demo Script
+
+## Opening — 20 seconds
+
+“Banks face two failures at the same time: sophisticated fraud is missed, while genuine customers are blocked. Quantum Bank answers one question: how do we detect fraud in real time while keeping genuine users unblocked?”
+
+## Scenario 1 — normal payment
+
+1. Open **Live Demo**.
+2. Select **Normal**.
+3. Run the transaction.
+4. Point out the customer-history baseline, low rule score, classical agreement, skipped quantum layer and immediate approval.
+
+## Scenario 2 — medium risk
+
+1. Select **OTP case**.
+2. Show repeated PIN attempts/new device.
+3. Show the visible model scores and fusion weights.
+4. Point to `OTP REQUIRED` rather than a hard block.
+
+## Scenario 3 — coordinated attack
+
+1. Select **Attack**.
+2. Highlight high amount, impossible travel, unknown device, velocity, failed PIN, failed OTP and failed biometric.
+3. Show quantum shadow invocation reason.
+4. Show the fraud category and evidence report.
+5. Open **Cases**, assign the generated case, add a note and mark it True Fraud.
+6. Open **Monitoring** and show the feedback queue, drift status, latency budgets and compliance disclaimer.
+
+## Metrics close
+
+Show the model comparison page and state the measured final precision, recall, F1, false-positive rate and confusion matrix. Explain that the quantum benchmark is a conditional research layer, not the source of all accuracy.
+
+## Final line
+
+“Quantum Bank is not another fraud classifier. It is a measurable prevention and investigation workflow that protects customers, supports analysts and can evolve with feedback.”
+</pre></section><section><h1>09 JUDGE QA</h1><pre># Judge Questions and Defensible Answers
+
+## Which dataset did you use?
+
+The bundled model uses QuantumBank Synthetic Banking Dataset v3: 1,600 uploaded MVP records plus 4,400 controlled records derived from the supplied banking rules. PaySim and Kaggle adapters are included, but those CSVs are not bundled or falsely claimed as training inputs.
+
+## How did you handle class imbalance?
+
+Stratified splits, class-weighted classifiers, fraud-enriched SVM/quantum benchmark samples and threshold selection that penalises false positives. No OTP or biometric outcome is used as a training label shortcut.
+
+## Why quantum?
+
+To compare a four-feature quantum fidelity kernel with a classical RBF kernel on the same information. QSVC is only a shadow validator for ambiguous/high-value cases. The project does not claim quantum advantage.
+
+## How is risk fusion calculated?
+
+Two logistic stacking models learn from component probabilities. The core uses XGBoost, AutoEncoder, graph risk and rules. The full shadow model adds classical SVM and quantum scores. The UI exposes the normalised coefficient weights.
+
+## Does the ensemble beat every model?
+
+It produces the best F1 and low false-positive rate in this experiment, but it does not dominate every metric. High-recall SVM models accept more false positives, and XGBoost has a strong ranking AUC. The design is optimised for operational balance, not a misleading blanket claim.
+
+## How do new customers work?
+
+A peer-group baseline is selected by age group, income bracket and account type until enough personal history exists. The source and confidence are returned with every decision.
+
+## Is Graph AI real?
+
+Yes. The training pipeline computes degree centrality, PageRank, approximate betweenness and communities, then trains a graph-risk classifier. Features are precomputed to avoid live graph latency.
+
+## Can investigators act on alerts?
+
+Yes. Cases support assignment, notes, status updates, TP/FP labels and closure. Feedback is stored for retraining.
+
+## Is the solution compliant?
+
+It is designed around relevant control concepts, but it is not certified. The UI and report state that clearly.
+</pre></section><section><h1>10 REQUIREMENT TRACEABILITY</h1><pre># Feedback-to-Implementation Traceability
+
+| Requested improvement | Status | Evidence |
+|---|---|---|
+| Performance metrics | Implemented | `trained_models/metrics.json; reports/03_MODEL_EVALUATION_REPORT.md; Models UI` |
+| Named dataset and imbalance handling | Implemented truthfully | `reports/02_DATASET_AND_TRAINING_REPORT.md; ml_pipeline/dataset_adapters.py` |
+| QSVC justification and SVM comparison | Implemented | `reports/04_QUANTUM_BENCHMARK_REPORT.md; Models UI` |
+| Cold-start peer baseline | Implemented | `baseline_service.py; peer_profiles.json; Live Demo` |
+| Fraud category classification | Implemented/trained | `fraud_type_model.joblib; score response; Cases UI` |
+| Case management | Implemented | `SQLite service and Cases UI` |
+| Graph latency/cache | Implemented | `precomputed centrality/community context; optional Redis` |
+| Focused business narrative | Implemented | `Executive summary and dashboard hero` |
+| Compliance/security | Implemented as design alignment | `security middleware; compliance endpoint/report` |
+| Live interactive demo | Implemented | `Live Demo page with stage scores, timings and report` |
+| Weighted stacking | Implemented/trained | `core_fusion_model.joblib; risk_fusion_model.joblib` |
+| Adaptive tiers | Implemented | `0.30 / 0.75 / 0.90 policy with critical overrides` |
+| LLM asynchronous path | Implemented as async-ready deterministic default | `investigation_service.py; report timing excluded from decision` |
+| Human feedback | Implemented | `analyst_feedback table; /api/feedback; retraining queue` |
+| Model drift | Implemented | `PSI baseline and monitoring endpoint/UI` |
+| Device fingerprinting | Implemented input contract | `browser, OS, timezone, resolution and device ID fields` |
+| Kafka/Redis scalability | Optional scale profile | `docker-compose.enterprise.yml` |
+</pre></section><section><h1>11 LIMITATIONS AND ROADMAP</h1><pre># Limitations and Roadmap
+
+## Current limitations
+
+- Synthetic/enriched dataset, not independently validated bank traffic.
+- No production identity provider, real OTP gateway or biometric SDK.
+- Local statevector quantum simulation, not quantum hardware.
+- Structural graph classifier rather than a trained GNN such as GraphSAGE/GAT.
+- SQLite demo persistence rather than production PostgreSQL deployment.
+- No formal regulatory, PCI or penetration-test certification.
+- Local latency benchmark rather than concurrency/load testing.
+
+## Next validation gates
+
+1. Benchmark on PaySim and Kaggle using the included adapters.
+2. Calibrate thresholds on bank-specific loss functions and fraud prevalence.
+3. Run temporal backtesting and adversarial scenario testing.
+4. Add load tests for P95/P99 latency and failure recovery.
+5. Replace demo SQLite with governed PostgreSQL and immutable audit storage.
+6. Integrate real OTP/biometric providers through sandbox APIs.
+7. Compare cached centrality features with GraphSAGE/GAT on a labelled relationship graph.
+8. Add model registry approval, champion/challenger deployment and rollback.
+9. Conduct privacy impact assessment, security review and regulatory mapping.
+10. Evaluate ML-KEM/ML-DSA migration separately from quantum machine learning.
+</pre></section><section><h1>Evidence figures</h1><img src='assets/model_f1_comparison.png'><img src='assets/confusion_matrix.png'><img src='assets/fusion_weights.png'></section></main></body></html>

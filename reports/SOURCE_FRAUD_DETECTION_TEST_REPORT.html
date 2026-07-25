@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quantum Bank — Fraud Detection Test Case Report</title>
+<style>
+  :root {
+    --normal: #1a9c5c;
+    --medium: #d99a1b;
+    --high: #e0662a;
+    --critical: #c62828;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0 0 60px 0;
+  }
+  header {
+    background: linear-gradient(135deg, #1e2a4a, #33427a);
+    color: white;
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 8px; font-size: 26px; }
+  header p { margin: 0; color: #cbd5f5; font-size: 15px; }
+  .container { max-width: 880px; margin: 0 auto; padding: 24px; }
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .intro b { color: #1e2a4a; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: white;
+  }
+  .pill.normal { background: var(--normal); }
+  .pill.medium { background: var(--medium); }
+  .pill.high { background: var(--high); }
+  .pill.critical { background: var(--critical); }
+
+  .case {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .case-title { font-size: 16px; font-weight: 700; }
+  .case-title span { color: var(--muted); font-weight: 400; font-size: 13px; display: block; margin-top: 2px;}
+  .badge-group { display: flex; gap: 8px; align-items: center; }
+  .risk-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    color: white;
+    white-space: nowrap;
+  }
+  .decision-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 2px solid;
+    white-space: nowrap;
+  }
+  .decision-approve { color: var(--normal); border-color: var(--normal); background: #eafaf1; }
+  .decision-block { color: var(--critical); border-color: var(--critical); background: #fdecea; }
+
+  .case-body { padding: 18px 22px 22px; }
+  .why {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  .why b { color: #1e2a4a; }
+  .rules {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #f9fafb;
+  }
+  .rule-row.trigger { background: #fff4ec; }
+  .rule-icon { font-size: 14px; margin-top: 1px; }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .fields div b { color: var(--text); }
+  .note {
+    margin-top: 12px;
+    font-size: 13px;
+    background: #eef2ff;
+    border-left: 3px solid #4f5fd6;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #333;
+  }
+  .footer-note {
+    max-width: 880px;
+    margin: 30px auto 0;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Quantum Bank — Fraud Detection Test Report</h1>
+  <p>Plain-language explanation of why each test transaction was approved or blocked</p>
+</header>
+
+<div class="container">
+
+  <div class="intro">
+    This report walks through all <b>15 test cases</b> used to validate the fraud detection system. For each one,
+    it shows: the transaction details, <b>which rule(s) from the business logic actually fired</b>, and a
+    plain-English explanation of why the system reached that decision. No prior knowledge of the system is needed to
+    follow this — each case reads like a short story: what happened, what rule caught it, and what the system did about it.
+    <div class="legend">
+      <span class="pill normal">Normal Risk</span>
+      <span class="pill medium">Medium Risk</span>
+      <span class="pill high">High Risk</span>
+      <span class="pill critical">Critical / Fraud</span>
+    </div>
+  </div>
+
+  <!-- CASE 1 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 1 <span>Normal transaction — should pass</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--normal)">Normal</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        A ₹250 payment on a ₹2,800 average-spend account, from a <b>trusted device</b>, in the <b>same city</b> the
+        customer normally transacts in, with the <b>PIN entered correctly on the first try</b>. Every condition for
+        the "safe transaction" fast path is met, so the system approves it instantly — no OTP, no fingerprint check,
+        nothing that would slow the customer down for a transaction that looks completely ordinary.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> Amount (₹250) is well below average daily spend (₹2,800) → Scenario 1: Normal Spending</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> PIN entered correctly on attempt 1 (≤ 3 allowed) → no PIN escalation</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> Home city = Transaction city (Chennai = Chennai) → no location risk</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> Trusted device → no device risk</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹250</div><div><b>Avg Spend:</b> ₹2,800</div><div><b>PIN Attempts:</b> 1</div>
+        <div><b>Velocity:</b> 2/24h</div><div><b>Merchant Risk:</b> 0.20</div><div><b>Fraud Score:</b> 3–8%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 2 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 2 <span>Multiple PIN attempts</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--medium)">Medium</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        The amount itself (₹300) is small and unremarkable — but the customer needed <b>5 attempts</b> to enter the
+        correct PIN, with 4 of them wrong. That pattern alone is enough to make the system suspicious, regardless of
+        how small the payment is. So it doesn't just wave the transaction through — it sends an <b>OTP</b> as a second
+        check. The OTP is entered correctly, confirming this really is the account owner, so the payment goes through
+        — but it's logged as Medium Risk so the bank can keep an eye on this account going forward.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> PIN attempts (5) exceeded the limit of 3 → Scenario 2: Abnormal PIN Attempts → Medium Risk, OTP triggered</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP verified successfully → transaction allowed to proceed</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹300</div><div><b>PIN Attempts:</b> 5</div><div><b>Failed Attempts:</b> 4</div>
+        <div><b>OTP:</b> Verified</div><div><b>Fraud Score:</b> 35%</div><div><b>Recommendation:</b> Monitor Account</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 3 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 3 <span>OTP failed</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        Same starting point as Case 2 — repeated wrong PIN entries push this into Medium Risk and an OTP is sent.
+        This time, though, the <b>OTP verification fails</b>. That's the system's way of confirming the person entering
+        the PIN wrong five times is <i>not</i> the real account owner. The transaction is cancelled outright, the
+        account is frozen so no further attempts can go through, and an alert is sent.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> PIN attempts (5), failed attempts (4) → PIN Attempts Critical</div>
+        <div class="rule-row trigger"><span class="rule-icon">✖</span> OTP verification failed → Scenario 2, Case B: cancel + freeze account</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹350</div><div><b>PIN Attempts:</b> 5</div><div><b>OTP:</b> Failed</div>
+        <div><b>Action:</b> Freeze Account, Send Alert</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 4 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 4 <span>OTP timeout</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        The customer mistyped the PIN four times, so the system asked for an OTP as proof of identity. But no one
+        entered the OTP in time — it simply <b>timed out</b>. The system can't tell the difference between "the real
+        customer stepped away from their phone" and "this isn't the real customer at all," so to stay safe it treats
+        a timeout the same as a failed verification: freeze the account and notify the customer.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> PIN attempts (4) exceeded limit → OTP triggered</div>
+        <div class="rule-row trigger"><span class="rule-icon">✖</span> OTP not entered in time → treated as unverified identity</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹400</div><div><b>PIN Attempts:</b> 4</div><div><b>OTP:</b> Timeout</div>
+        <div><b>Action:</b> Freeze Account, Notify Customer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 5 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 5 <span>Large amount, OTP + biometrics verified</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        ₹250,000 against a normal daily spend of ₹2,800 is <b>89 times</b> higher than usual — big enough that the
+        system automatically treats it as High Risk, even before checking anything else, simply because of the size
+        of the payment. But everything else about this transaction checks out: correct PIN on the first try, same
+        city as always, and both the OTP <i>and</i> the fingerprint/face check succeed. Because the customer proved
+        their identity through every layer the system asked for, the payment is approved — but it stays flagged as
+        High Risk so the bank keeps monitoring it, purely because of how unusual the amount is.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> Amount is 89x average spend → Scenario 4: Very High-Value Transaction (High Risk by default)</div>
+        <div class="rule-row"><span class="rule-icon">✔</span> PIN correct, same city, trusted device — no other flags raised</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP verified</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> Biometric verified → full verification chain passed → approve</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹250,000</div><div><b>Avg Spend:</b> ₹2,800</div><div><b>OTP:</b> Verified</div>
+        <div><b>Biometric:</b> Verified</div><div><b>Recommendation:</b> Monitor Transaction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 6 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 6 <span>Impossible travel</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--critical)">Critical</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        This is the same large amount as Case 5, and the customer <i>did</i> pass both the OTP and the biometric
+        check — but there's one problem the system won't ignore: the customer's last known location was Chennai, and
+        this transaction is coming from <b>Singapore</b>, roughly 2,900 km away, with no realistic amount of travel
+        time in between. That's a classic sign the account is being accessed from a stolen session or a cloned
+        device — in which case an attacker could also pass OTP/biometric checks if they've compromised the phone
+        itself. Because of that, the location-impossibility check <b>overrides</b> the OTP and biometric success, and
+        the transaction is blocked and the account frozen as a precaution.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Transaction city ≠ home city, ~2,900 km apart with no plausible travel time → Scenario 3, Step 2: Impossible Travel (Critical override)</div>
+        <div class="rule-row"><span class="rule-icon">ℹ</span> OTP and biometric were verified, but location impossibility takes priority — a compromised device could pass both checks</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹250,000</div><div><b>Home City:</b> Chennai</div><div><b>Transaction City:</b> Singapore</div>
+        <div><b>Distance:</b> ~2,900 km</div><div><b>Action:</b> Block, Freeze Account</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 7 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 7 <span>Biometric failed</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--critical)">Critical</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        Another large ₹250,000 transaction. The OTP is verified correctly, but the final check — a fingerprint or
+        face scan — <b>fails</b>. Since biometrics are the last line of defense before approving a high-value
+        transaction, a failure here is treated seriously: the transaction is rejected, the account frozen, and the
+        bank's fraud team notified.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP verified</div>
+        <div class="rule-row trigger"><span class="rule-icon">✖</span> Biometric authentication failed → Scenario 3, Step 4: Biometric Failed → reject + freeze</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹250,000</div><div><b>OTP:</b> Verified</div><div><b>Biometric:</b> Failed</div>
+        <div><b>Action:</b> Block, Freeze Account, Notify Admin</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 8 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 8 <span>Untrusted device</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--medium)">Medium</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        A modest ₹1,000 payment, well under the customer's usual spending — but it's coming from a device the system
+        has never seen before. An unrecognized device is treated as a moderate red flag (someone could have stolen
+        the account credentials and be using their own phone). The system asks for OTP and biometric confirmation;
+        both succeed, proving this really is the account owner, just on a new phone. The payment is approved, with a
+        gentle nudge to register the device so future transactions from it go smoothly.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> Trusted Device = No → unrecognized device → Medium Risk</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP verified</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> Biometric verified → identity confirmed despite new device</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹1,000</div><div><b>Trusted Device:</b> No</div><div><b>OTP:</b> Verified</div>
+        <div><b>Biometric:</b> Verified</div><div><b>Recommendation:</b> Register Device</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 9 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 9 <span>High merchant risk</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--medium)">Medium</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        The payment amount itself is unremarkable, but it's going to a merchant the system rates as very risky
+        (0.95 out of 1.0) — perhaps an electronics seller with a history of chargebacks or fraud complaints tied to
+        it. That risk belongs to the merchant, not necessarily the customer, so the system doesn't block it outright
+        — it flags it as Medium Risk, confirms the OTP, approves the payment, and keeps that merchant under closer
+        watch going forward.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> Merchant risk score (0.95) far exceeds the 0.20 safe threshold → High Merchant Risk flag</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP verified → transaction allowed</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹1,000</div><div><b>Merchant:</b> Electronics</div><div><b>Merchant Risk:</b> 0.95</div>
+        <div><b>Recommendation:</b> Monitor Merchant</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 10 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 10 <span>High velocity</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        On its own, ₹500 is a small, harmless-looking payment. The problem is that this is the <b>15th transaction in
+        the same hour</b> — three times over the bank's limit of 5 transactions per hour. That kind of rapid-fire
+        activity is a hallmark of an account being drained bit by bit, or an automated script making repeated
+        charges. Because the volume is so far beyond the normal limit, the system blocks it rather than waiting to
+        ask the customer to confirm.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> 15 transactions in 24h, well above the 5-per-hour limit → Scenario 5: Velocity Exceeded → Block</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹500</div><div><b>Velocity:</b> 15</div><div><b>Threshold:</b> 5/hour</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 11 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 11 <span>Night transaction</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        Two things stand out here: the transaction happened at 2 AM, an unusual hour for most customers, and the
+        amount (₹120,000) is far above the customer's typical spending. Either one on its own would raise an
+        eyebrow; together they're enough to mark this High Risk. But the customer verifies through both OTP and
+        biometrics without any issue, proving it really is them, just making a late-night large purchase. The system
+        approves it but keeps it tagged for monitoring given the unusual timing and size.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> Transaction hour (2 AM) is outside normal activity hours → Night Transaction flag</div>
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> Amount far exceeds average spend → Large Amount flag (Scenario 4)</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP verified, Biometric verified → identity confirmed → approve with monitoring</div>
+      </div>
+      <div class="fields">
+        <div><b>Hour:</b> 2 AM</div><div><b>Amount:</b> ₹120,000</div><div><b>OTP:</b> Verified</div><div><b>Biometric:</b> Verified</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 12 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 12 <span>Everything failed</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--critical)">Critical — 99%</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        This is the worst-case scenario — nearly every red flag the system can raise fires at once: a wrong PIN five
+        times in a row, an OTP that fails, a fingerprint check that fails, a transaction coming from a city 2,900 km
+        away with no travel time to explain it, from a device that's never been seen before, at 2 AM, at a merchant
+        the system already distrusts, with 12 transactions already made that hour, for an amount far beyond anything
+        normal for this account. No single one of these would necessarily prove fraud, but taken together, the
+        system's confidence that this is a genuine attack rises to 99%. It blocks the transaction, freezes the
+        account, alerts both the bank's fraud team and the customer, and automatically generates a written
+        investigation report so a human analyst can review exactly what happened.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> PIN Attempts Critical (5 attempts, 4 failed)</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> OTP Failed</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Biometric Failed</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Impossible Travel (Chennai → Singapore)</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Unknown/Untrusted Device</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Velocity Exceeded (12 transactions)</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> High Merchant Risk (0.90)</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Night Transaction (2 AM)</div>
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Large Amount (89x average)</div>
+      </div>
+      <div class="note">
+        This case shows why the system doesn't rely on just one signal — it's the <b>combination</b> of many small
+        red flags, each one individually explainable, that pushes the fraud probability to near-certainty.
+      </div>
+      <div class="fields">
+        <div><b>Fraud Probability:</b> 99%</div><div><b>Action:</b> Freeze, Notify Admin, Notify Customer, Generate Investigation Report</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 13 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 13 <span>Trusted user, large purchase</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        ₹100,000 is far above the usual ₹2,800 spend, so the amount alone puts this in High Risk territory. But
+        nothing else about the transaction looks off: correct PIN first try, same city as always, a device the
+        system already trusts, and both OTP and biometric verification pass cleanly. This is the profile of a loyal,
+        verified customer simply making a bigger purchase than usual — the system logs it for the record but doesn't
+        treat it as suspicious beyond the size of the amount.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">⚠</span> Amount ~35x average spend → High Risk by amount (Scenario 4)</div>
+        <div class="rule-row"><span class="rule-icon">✔</span> Trusted device, same city, correct PIN → no other flags</div>
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> OTP + Biometric verified → Verified Customer → approve</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹100,000</div><div><b>Trusted Device:</b> Yes</div><div><b>Recommendation:</b> Log Transaction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 14 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 14 <span>Low amount, velocity fraud</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--high)">High</span>
+        <span class="decision-badge decision-block">BLOCK</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        ₹50 is about as small as a transaction gets — the kind of amount that would never raise suspicion by itself.
+        The catch is that this is one of <b>20 transactions in the same window</b>, four times the allowed hourly
+        limit. This is the classic "subscription fraud" pattern from Scenario 5 — small, easy-to-miss deductions that
+        add up fast. Because the frequency is so extreme, the system blocks further transactions immediately rather
+        than waiting on customer confirmation.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">🚨</span> Velocity (20) is 4x the 5-per-hour limit → Scenario 5: Possible Subscription Fraud → Block</div>
+      </div>
+      <div class="note">
+        Note: the written business rule for Scenario 5 describes first notifying the customer for confirmation before
+        blocking. In this test case the velocity breach is so extreme (4x the limit) that the system escalates
+        straight to a block — worth confirming with the team whether that's an intentional "severity tier" or a rule
+        that needs tightening.
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹50</div><div><b>Velocity:</b> 20</div><div><b>Threshold:</b> 5/hour</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE 15 -->
+  <div class="case">
+    <div class="case-header">
+      <div class="case-title">Test Case 15 <span>Happy path — ideal customer</span></div>
+      <div class="badge-group">
+        <span class="risk-badge" style="background:var(--normal)">Normal</span>
+        <span class="decision-badge decision-approve">APPROVE</span>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="why">
+        This is the textbook "nothing to see here" transaction: a modest ₹1,200 payment, well under the average
+        spend, correct PIN on the first attempt, same city, trusted device, low merchant risk, and normal transaction
+        frequency. Every single check comes back clean, so the fraud probability is estimated at just 2% and the
+        payment goes through instantly with no extra verification steps.
+      </div>
+      <div class="rules">
+        <div class="rule-row trigger"><span class="rule-icon">✔</span> Normal spending, trusted device, same location, normal velocity — every safe-path condition met</div>
+      </div>
+      <div class="fields">
+        <div><b>Amount:</b> ₹1,200</div><div><b>Fraud Score:</b> 2%</div><div><b>Auth Required:</b> None</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  <b>How to read this report:</b> each card shows the risk level the system assigned, the final decision, and — most
+  importantly — the specific rule or combination of rules that triggered it. Where a rule from the business logic
+  document was overridden or extended by the test data (like Case 6's location check overriding a passed
+  biometric check, or Case 14's severity-based escalation), it's called out explicitly so the logic stays transparent
+  rather than looking inconsistent.
+</div>
+
+</body>
+</html>

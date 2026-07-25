@@ -1,0 +1,11 @@
+QUANTUM BANK — WINNING EDITION V3
+
+1. Run setup.bat
+2. Run run-all.bat
+3. Open http://localhost:5173
+4. Open Live Demo and run Normal, OTP Case, then Attack
+5. Open Cases and label the generated attack
+6. Open Models and Monitoring
+7. Read reports/00_EXECUTIVE_SUMMARY.md and reports/08_HACKATHON_DEMO_SCRIPT.md
+
+API documentation: http://localhost:8000/docs

@@ -1,0 +1,5 @@
+# Optional scale-out profile. The base project does not require these packages.
+redis>=5.2,<7.0
+confluent-kafka>=2.6,<4.0
+psycopg[binary]>=3.2,<4.0
+prometheus-client>=0.21,<1.0

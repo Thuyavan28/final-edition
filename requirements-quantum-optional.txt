@@ -1,0 +1,2 @@
+# Optional Qiskit QSVC benchmark. The main application does not require these.
+qiskit-machine-learning>=0.9,<1.0

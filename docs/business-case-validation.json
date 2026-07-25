@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "name": "Normal low-value transaction",
+    "expected": "APPROVE",
+    "actual": "APPROVE",
+    "risk_level": "NORMAL",
+    "fraud_score": 0.028203,
+    "passed": true
+  },
+  {
+    "id": 2,
+    "name": "Repeated PIN attempts with verified OTP",
+    "expected": "APPROVE_WITH_MONITORING",
+    "actual": "APPROVE_WITH_MONITORING",
+    "risk_level": "MEDIUM",
+    "fraud_score": 0.03715,
+    "passed": true
+  },
+  {
+    "id": 3,
+    "name": "OTP failed",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.039738,
+    "passed": true
+  },
+  {
+    "id": 4,
+    "name": "OTP timeout",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.03383,
+    "passed": true
+  },
+  {
+    "id": 5,
+    "name": "Large verified transaction",
+    "expected": "APPROVE_WITH_MONITORING",
+    "actual": "APPROVE_WITH_MONITORING",
+    "risk_level": "HIGH",
+    "fraud_score": 0.104864,
+    "passed": true
+  },
+  {
+    "id": 6,
+    "name": "Impossible travel critical override",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.981,
+    "passed": true
+  },
+  {
+    "id": 7,
+    "name": "Biometric failed",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.066297,
+    "passed": true
+  },
+  {
+    "id": 8,
+    "name": "New device verified",
+    "expected": "APPROVE_WITH_MONITORING",
+    "actual": "APPROVE_WITH_MONITORING",
+    "risk_level": "MEDIUM",
+    "fraud_score": 0.112087,
+    "passed": true
+  },
+  {
+    "id": 9,
+    "name": "High merchant risk verified",
+    "expected": "APPROVE_WITH_MONITORING",
+    "actual": "APPROVE_WITH_MONITORING",
+    "risk_level": "MEDIUM",
+    "fraud_score": 0.265695,
+    "passed": true
+  },
+  {
+    "id": 10,
+    "name": "Severe transaction velocity",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.945654,
+    "passed": true
+  },
+  {
+    "id": 11,
+    "name": "Night large transaction verified",
+    "expected": "APPROVE_WITH_MONITORING",
+    "actual": "APPROVE_WITH_MONITORING",
+    "risk_level": "HIGH",
+    "fraud_score": 0.432406,
+    "passed": true
+  },
+  {
+    "id": 12,
+    "name": "Every authentication and risk signal failed",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.99223,
+    "passed": true
+  },
+  {
+    "id": 13,
+    "name": "Trusted customer large purchase",
+    "expected": "APPROVE_WITH_MONITORING",
+    "actual": "APPROVE_WITH_MONITORING",
+    "risk_level": "HIGH",
+    "fraud_score": 0.322496,
+    "passed": true
+  },
+  {
+    "id": 14,
+    "name": "Low amount severe velocity fraud",
+    "expected": "BLOCK_AND_FREEZE",
+    "actual": "BLOCK_AND_FREEZE",
+    "risk_level": "CRITICAL",
+    "fraud_score": 0.975663,
+    "passed": true
+  },
+  {
+    "id": 15,
+    "name": "Happy path",
+    "expected": "APPROVE",
+    "actual": "APPROVE",
+    "risk_level": "NORMAL",
+    "fraud_score": 0.030046,
+    "passed": true
+  }
+]
