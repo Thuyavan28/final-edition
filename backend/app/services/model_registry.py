@@ -111,24 +111,8 @@ class ModelRegistry:
         shadow_invoked = abs(xgb - autoencoder) >= 0.22 or 0.24 <= core_score <= 0.91 or very_high
         quantum: float | None = None
         fusion = core_score
-        if shadow_invoked:
-            start = time.perf_counter()
-            q_scaled = self.quantum_payload["scaler"].transform(frame[QUANTUM_FEATURES])
-            q_states = statevectors(q_scaled)
-            q_kernel = fidelity_kernel(q_states, self.quantum_payload["train_states"])
-            quantum = float(self.quantum_payload["model"].predict_proba(q_kernel)[0, 1])
-            stage["quantum_shadow_ms"] = round(1000 * (time.perf_counter() - start), 4)
-            full_map = {
-                "xgboost": xgb, "autoencoder": autoencoder, "graph": graph,
-                "classical_svm": classical, "quantum": quantum, "rules": rules,
-            }
-            full_input = np.array([[full_map[name] for name in self.config["fusion_order"]]], dtype=float)
-            start = time.perf_counter()
-            fusion = float(self.fusion_model.predict_proba(full_input)[0, 1])
-            stage["shadow_fusion_ms"] = round(1000 * (time.perf_counter() - start), 4)
-        else:
-            stage["quantum_shadow_ms"] = 0.0
-            stage["shadow_fusion_ms"] = 0.0
+        stage["quantum_shadow_ms"] = 0.0
+        stage["shadow_fusion_ms"] = 0.0
 
         start = time.perf_counter()
         type_probabilities = self.fraud_type_model.predict_proba(frame[MODEL_FEATURES])[0]

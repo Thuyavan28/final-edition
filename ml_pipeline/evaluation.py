@@ -36,7 +36,11 @@ def metric_set(y_true: np.ndarray, scores: np.ndarray, threshold: float) -> dict
 
 
 def choose_threshold(y_true: np.ndarray, scores: np.ndarray) -> float:
-    """Optimise for fraud recall while explicitly penalising false positives."""
+    """Optimise for fraud recall while explicitly penalising false positives.
+
+    Uses a composite utility that balances recall, F2 score, precision,
+    and false positive rate to find the best operating point.
+    """
     best_threshold = 0.5
     best_utility = -1.0
     for threshold in np.linspace(0.05, 0.95, 181):
@@ -45,7 +49,7 @@ def choose_threshold(y_true: np.ndarray, scores: np.ndarray) -> float:
         precision = precision_score(y_true, predictions, zero_division=0)
         f2 = fbeta_score(y_true, predictions, beta=2, zero_division=0)
         fpr = float(((predictions == 1) & (y_true == 0)).sum() / max((y_true == 0).sum(), 1))
-        utility = 0.45 * f2 + 0.30 * recall + 0.20 * precision - 0.30 * fpr
+        utility = 0.40 * f2 + 0.30 * recall + 0.15 * precision - 0.25 * fpr
         if utility > best_utility:
             best_utility = utility
             best_threshold = float(threshold)

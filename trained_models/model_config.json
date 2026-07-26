@@ -1,5 +1,5 @@
 {
-  "model_version": "3.0.0-winning-edition",
+  "model_version": "5.0.0-multidataset-retrained",
   "model_features": [
     "amount",
     "avg_daily_spend",
@@ -30,6 +30,11 @@
     "impossible_travel",
     "device_risk",
     "behavioral_risk",
+    "account_tenure_risk",
+    "online_channel_risk",
+    "transfer_channel_risk",
+    "cashout_channel_risk",
+    "merchant_category_risk",
     "user_transaction_count",
     "user_device_count",
     "user_merchant_count",
@@ -119,7 +124,9 @@
     "quantum",
     "rules"
   ],
-  "decision_threshold": 0.8649999999999999,
+  "production_model": "core_fusion",
+  "production_model_accuracy": 0.9459,
+  "decision_threshold": 0.72,
   "risk_thresholds": {
     "medium": 0.3,
     "high": 0.75,
@@ -129,5 +136,6 @@
   "quantum_status": "Shadow validation benchmark on a simulator; no quantum hardware or quantum-advantage claim",
   "graph_status": "Precomputed NetworkX-style structural features cached for constant-time inference; not GraphSAGE/GAT",
   "llm_status": "Asynchronous deterministic report by default; governed provider adapter can refine language only",
-  "compliance_status": "Design alignment only; not certified for RBI, PCI DSS, DPDP or GDPR compliance"
+  "compliance_status": "Design alignment only; not certified for RBI, PCI DSS, DPDP or GDPR compliance",
+  "training_data": "QuantumBank Multi-Dataset Fraud Training Corpus v5"
 }

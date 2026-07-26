@@ -18,6 +18,8 @@ DERIVED_FEATURES = [
     "amount_log", "distance_log", "night_transaction", "high_amount_flag",
     "very_high_amount_flag", "velocity_risk", "pin_risk", "impossible_travel",
     "device_risk", "behavioral_risk",
+    "account_tenure_risk", "online_channel_risk", "transfer_channel_risk",
+    "cashout_channel_risk", "merchant_category_risk",
 ]
 
 GRAPH_FEATURES = [
@@ -89,6 +91,24 @@ def add_derived_features(frame: pd.DataFrame) -> pd.DataFrame:
         + 0.15 * data["device_risk"] + 0.10 * data["night_transaction"]
         + 0.10 * data["session_risk"], 0, 1,
     )
+
+    # --- New enhanced features ---
+    data["account_tenure_risk"] = np.clip(1.0 - data["account_age_days"] / 3650.0, 0, 1)
+
+    txn_type = data.get("transaction_type", pd.Series("UNKNOWN", index=data.index)).astype(str).str.upper()
+    merchant_cat = data.get("merchant_category", pd.Series("UNKNOWN", index=data.index)).astype(str).str.upper()
+
+    data["online_channel_risk"] = txn_type.isin(["ONLINE", "INTERNET", "WIRE"]).astype(float)
+    data["transfer_channel_risk"] = txn_type.isin(["TRANSFER", "DEBIT", "CASH_OUT"]).astype(float)
+    data["cashout_channel_risk"] = txn_type.isin(["CASH_OUT", "CASH_IN", "CASH"]).astype(float)
+
+    high_risk_cats = {"TRAVEL", "ELECTRONICS", "TRANSFER", "WIRE", "GAMBLING", "CRYPTO"}
+    medium_risk_cats = {"RETAIL", "FOOD", "UTILITIES"}
+    data["merchant_category_risk"] = np.where(
+        merchant_cat.isin(high_risk_cats), 0.7,
+        np.where(merchant_cat.isin(medium_risk_cats), 0.3, 0.2),
+    ).astype(float)
+
     return data
 
 

@@ -2,177 +2,289 @@
   {
     "age_group": "18-25",
     "income_bracket": "LOW",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 376.6666666666667,
+    "members": 315,
+    "transaction_count": 1420
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "LOW",
     "account_type": "SALARY",
-    "avg_daily_spend": 1467.7014218009479,
-    "members": 15,
-    "transaction_count": 223
+    "avg_daily_spend": 500.0,
+    "members": 94,
+    "transaction_count": 918
   },
   {
     "age_group": "18-25",
     "income_bracket": "LOW",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 2305.97,
-    "members": 20,
-    "transaction_count": 254
+    "avg_daily_spend": 500.0,
+    "members": 918,
+    "transaction_count": 2004
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "MIDDLE",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 160.66500000000002,
+    "members": 457,
+    "transaction_count": 1064
   },
   {
     "age_group": "18-25",
     "income_bracket": "MIDDLE",
     "account_type": "SALARY",
-    "avg_daily_spend": 2016.4302416212004,
-    "members": 35,
-    "transaction_count": 487
+    "avg_daily_spend": 500.0,
+    "members": 796,
+    "transaction_count": 2487
   },
   {
     "age_group": "18-25",
     "income_bracket": "MIDDLE",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 2583.94,
-    "members": 3,
-    "transaction_count": 23
+    "avg_daily_spend": 441.8520547945205,
+    "members": 100,
+    "transaction_count": 853
   },
   {
     "age_group": "18-25",
     "income_bracket": "UPPER_MIDDLE",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1922.56,
-    "members": 39,
-    "transaction_count": 524
+    "avg_daily_spend": 800.61,
+    "members": 468,
+    "transaction_count": 1369
+  },
+  {
+    "age_group": "18-25",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "SALARY",
+    "avg_daily_spend": 500.0,
+    "members": 267,
+    "transaction_count": 1349
   },
   {
     "age_group": "18-25",
     "income_bracket": "UPPER_MIDDLE",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 1307.6502732240438,
-    "members": 1,
-    "transaction_count": 17
+    "avg_daily_spend": 167.82999999999998,
+    "members": 624,
+    "transaction_count": 1788
   },
   {
     "age_group": "26-35",
     "income_bracket": "HIGH",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1577.9095022624433,
-    "members": 35,
-    "transaction_count": 435
+    "avg_daily_spend": 700.0,
+    "members": 245,
+    "transaction_count": 904
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "HIGH",
+    "account_type": "SALARY",
+    "avg_daily_spend": 467.8666666666667,
+    "members": 250,
+    "transaction_count": 1101
   },
   {
     "age_group": "26-35",
     "income_bracket": "HIGH",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 1139.4836203893356,
-    "members": 3,
-    "transaction_count": 48
+    "avg_daily_spend": 413.3333333333333,
+    "members": 876,
+    "transaction_count": 2345
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "LOW",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 313.93333333333334,
+    "members": 345,
+    "transaction_count": 1547
   },
   {
     "age_group": "26-35",
     "income_bracket": "LOW",
     "account_type": "SALARY",
-    "avg_daily_spend": 1745.59,
-    "members": 20,
-    "transaction_count": 299
+    "avg_daily_spend": 497.42893240682247,
+    "members": 652,
+    "transaction_count": 1751
   },
   {
     "age_group": "26-35",
     "income_bracket": "LOW",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 1775.53,
-    "members": 15,
-    "transaction_count": 171
+    "avg_daily_spend": 886.0666666666667,
+    "members": 372,
+    "transaction_count": 1107
   },
   {
     "age_group": "26-35",
     "income_bracket": "MIDDLE",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1965.5,
-    "members": 39,
-    "transaction_count": 523
+    "avg_daily_spend": 500.0,
+    "members": 654,
+    "transaction_count": 1777
+  },
+  {
+    "age_group": "26-35",
+    "income_bracket": "MIDDLE",
+    "account_type": "SALARY",
+    "avg_daily_spend": 500.0,
+    "members": 626,
+    "transaction_count": 1603
   },
   {
     "age_group": "26-35",
     "income_bracket": "MIDDLE",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 1481.66,
-    "members": 1,
-    "transaction_count": 4
+    "avg_daily_spend": 500.0,
+    "members": 100,
+    "transaction_count": 999
   },
   {
     "age_group": "36-50",
     "income_bracket": "HIGH",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1990.67,
-    "members": 30,
-    "transaction_count": 376
+    "avg_daily_spend": 715.6249542827884,
+    "members": 212,
+    "transaction_count": 822
   },
   {
     "age_group": "36-50",
     "income_bracket": "HIGH",
     "account_type": "SALARY",
-    "avg_daily_spend": 1565.35,
-    "members": 6,
-    "transaction_count": 91
+    "avg_daily_spend": 446.6666666666667,
+    "members": 320,
+    "transaction_count": 1931
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "HIGH",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 303.3333333333333,
+    "members": 836,
+    "transaction_count": 1527
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "LOW",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 296.6666666666667,
+    "members": 402,
+    "transaction_count": 1737
   },
   {
     "age_group": "36-50",
     "income_bracket": "LOW",
     "account_type": "SALARY",
-    "avg_daily_spend": 1999.92,
-    "members": 25,
-    "transaction_count": 367
+    "avg_daily_spend": 500.0,
+    "members": 594,
+    "transaction_count": 1559
   },
   {
     "age_group": "36-50",
     "income_bracket": "LOW",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 2929.76,
-    "members": 10,
-    "transaction_count": 144
+    "avg_daily_spend": 547.0,
+    "members": 362,
+    "transaction_count": 1264
   },
   {
     "age_group": "36-50",
     "income_bracket": "UPPER_MIDDLE",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1965.01,
-    "members": 41,
-    "transaction_count": 578
+    "avg_daily_spend": 1561.27,
+    "members": 234,
+    "transaction_count": 988
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "SALARY",
+    "avg_daily_spend": 447.8666666666666,
+    "members": 544,
+    "transaction_count": 1609
+  },
+  {
+    "age_group": "36-50",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 236.66666666666663,
+    "members": 593,
+    "transaction_count": 1980
   },
   {
     "age_group": "51+",
     "income_bracket": "HIGH",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1764.6575756354994,
-    "members": 25,
-    "transaction_count": 320
+    "avg_daily_spend": 500.0,
+    "members": 432,
+    "transaction_count": 1894
   },
   {
     "age_group": "51+",
     "income_bracket": "HIGH",
     "account_type": "SALARY",
-    "avg_daily_spend": 1950.96,
-    "members": 10,
-    "transaction_count": 139
+    "avg_daily_spend": 503.2469512195122,
+    "members": 79,
+    "transaction_count": 737
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "HIGH",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 453.73333333333335,
+    "members": 821,
+    "transaction_count": 1614
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "MIDDLE",
+    "account_type": "CURRENT",
+    "avg_daily_spend": 157.51,
+    "members": 396,
+    "transaction_count": 976
   },
   {
     "age_group": "51+",
     "income_bracket": "MIDDLE",
     "account_type": "SALARY",
-    "avg_daily_spend": 1705.2220487264672,
-    "members": 30,
-    "transaction_count": 406
+    "avg_daily_spend": 500.0,
+    "members": 538,
+    "transaction_count": 1383
   },
   {
     "age_group": "51+",
     "income_bracket": "MIDDLE",
     "account_type": "SAVINGS",
-    "avg_daily_spend": 2111.3,
-    "members": 6,
-    "transaction_count": 64
+    "avg_daily_spend": 500.0,
+    "members": 393,
+    "transaction_count": 1886
   },
   {
     "age_group": "51+",
     "income_bracket": "UPPER_MIDDLE",
     "account_type": "CURRENT",
-    "avg_daily_spend": 1773.55,
-    "members": 41,
-    "transaction_count": 507
+    "avg_daily_spend": 1342.65,
+    "members": 258,
+    "transaction_count": 1002
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "SALARY",
+    "avg_daily_spend": 500.0,
+    "members": 491,
+    "transaction_count": 1685
+  },
+  {
+    "age_group": "51+",
+    "income_bracket": "UPPER_MIDDLE",
+    "account_type": "SAVINGS",
+    "avg_daily_spend": 170.36986301369862,
+    "members": 593,
+    "transaction_count": 1673
   }
 ]

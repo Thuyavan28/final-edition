@@ -218,3 +218,53 @@ def generate_enhanced_dataset(original_path: Path, output_path: Path, rows: int 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     combined.to_csv(output_path, index=False)
     return combined
+
+
+def load_and_merge_external_datasets(
+    original_data: pd.DataFrame,
+    external_dir: Path | str | None = None,
+    max_per_source_fraud: int = 5000,
+    max_per_source_nonfraud: int = 20000,
+    seed: int = 42,
+) -> tuple[pd.DataFrame, dict]:
+    """Load pre-mapped external datasets and merge with the original synthetic data."""
+    rng = np.random.default_rng(seed)
+    external_dir = Path(external_dir) if external_dir else None
+    manifest: dict = {"sources": [], "external_rows": 0}
+
+    external_frames: list[pd.DataFrame] = []
+    if external_dir and external_dir.exists():
+        for csv_file in sorted(external_dir.glob("*_mapped.csv")):
+            try:
+                ext = pd.read_csv(csv_file, low_memory=False)
+                if "is_fraud" not in ext.columns:
+                    continue
+                source_name = csv_file.stem.replace("_mapped", "")
+                fraud = ext[ext["is_fraud"] == 1]
+                nonfraud = ext[ext["is_fraud"] == 0]
+
+                sampled_fraud = fraud.sample(min(len(fraud), max_per_source_fraud), random_state=seed) if len(fraud) > max_per_source_fraud else fraud
+                sampled_nonfraud = nonfraud.sample(min(len(nonfraud), max_per_source_nonfraud), random_state=seed) if len(nonfraud) > max_per_source_nonfraud else nonfraud
+
+                sampled = pd.concat([sampled_fraud, sampled_nonfraud]).sample(frac=1, random_state=seed).reset_index(drop=True)
+                external_frames.append(sampled)
+                manifest["sources"].append({
+                    "name": source_name, "rows": len(sampled),
+                    "fraud_rows": int(sampled["is_fraud"].sum()),
+                    "nonfraud_rows": int((sampled["is_fraud"] == 0).sum()),
+                    "fraud_rate": float(sampled["is_fraud"].mean()),
+                })
+            except Exception as exc:
+                print(f"Warning: could not load {csv_file.name}: {exc}")
+
+    if external_frames:
+        all_external = pd.concat(external_frames, ignore_index=True, sort=False)
+        manifest["external_rows"] = len(all_external)
+        combined = pd.concat([original_data, all_external], ignore_index=True, sort=False)
+    else:
+        combined = original_data
+
+    combined["timestamp"] = pd.to_datetime(combined["timestamp"], utc=True, errors="coerce")
+    combined = combined.sort_values("timestamp", ignore_index=True)
+    combined["timestamp"] = combined["timestamp"].astype(str)
+    return combined, manifest

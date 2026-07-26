@@ -1,202 +1,222 @@
 [
   {
-    "feature": "behavioral_risk",
-    "importance": 0.1984478384256363
-  },
-  {
-    "feature": "session_risk",
-    "importance": 0.14846070110797882
-  },
-  {
-    "feature": "distance_km",
-    "importance": 0.060120757669210434
-  },
-  {
-    "feature": "merchant_pagerank",
-    "importance": 0.048225753009319305
-  },
-  {
-    "feature": "merchant_user_count",
-    "importance": 0.030469337478280067
-  },
-  {
-    "feature": "new_device",
-    "importance": 0.03019491210579872
-  },
-  {
-    "feature": "merchant_risk",
-    "importance": 0.02899990975856781
-  },
-  {
-    "feature": "velocity_risk",
-    "importance": 0.027454152703285217
-  },
-  {
-    "feature": "merchant_network_risk",
-    "importance": 0.02149440161883831
-  },
-  {
-    "feature": "travel_time_hours",
-    "importance": 0.0203484408557415
-  },
-  {
-    "feature": "transactions_1h",
-    "importance": 0.0199494119733572
-  },
-  {
-    "feature": "amount",
-    "importance": 0.01810564287006855
-  },
-  {
-    "feature": "device_trust_score",
-    "importance": 0.01808788627386093
-  },
-  {
-    "feature": "amount_log",
-    "importance": 0.01667153649032116
-  },
-  {
-    "feature": "merchant_transaction_count",
-    "importance": 0.01649196818470955
-  },
-  {
-    "feature": "transactions_10min",
-    "importance": 0.014384215697646141
-  },
-  {
-    "feature": "merchant_degree_centrality",
-    "importance": 0.014257301576435566
+    "feature": "transfer_channel_risk",
+    "importance": 0.2914886176586151
   },
   {
     "feature": "ip_risk",
-    "importance": 0.014077986590564251
+    "importance": 0.1585879772901535
   },
   {
-    "feature": "amount_ratio",
-    "importance": 0.013808137737214565
+    "feature": "velocity_risk",
+    "importance": 0.07409953325986862
   },
   {
-    "feature": "device_merchant_count",
-    "importance": 0.012510914355516434
+    "feature": "transactions_1h",
+    "importance": 0.059983137995004654
   },
   {
-    "feature": "device_transaction_count",
-    "importance": 0.012498955242335796
+    "feature": "distance_km",
+    "importance": 0.034314677119255066
+  },
+  {
+    "feature": "amount",
+    "importance": 0.02622947283089161
+  },
+  {
+    "feature": "amount_log",
+    "importance": 0.024951983243227005
   },
   {
     "feature": "distance_log",
-    "importance": 0.012490430846810341
-  },
-  {
-    "feature": "merchant_device_count",
-    "importance": 0.0119310999289155
-  },
-  {
-    "feature": "device_degree_centrality",
-    "importance": 0.01178655680269003
-  },
-  {
-    "feature": "avg_daily_spend",
-    "importance": 0.010569490492343903
-  },
-  {
-    "feature": "hour",
-    "importance": 0.010541391558945179
-  },
-  {
-    "feature": "merchant_betweenness",
-    "importance": 0.009959335438907146
-  },
-  {
-    "feature": "user_betweenness",
-    "importance": 0.009932978078722954
-  },
-  {
-    "feature": "user_transaction_count",
-    "importance": 0.00924771185964346
-  },
-  {
-    "feature": "device_community_size",
-    "importance": 0.00920950062572956
-  },
-  {
-    "feature": "user_community_size",
-    "importance": 0.009194872342050076
-  },
-  {
-    "feature": "user_degree_centrality",
-    "importance": 0.009172666817903519
-  },
-  {
-    "feature": "account_age_days",
-    "importance": 0.009126376360654831
-  },
-  {
-    "feature": "device_pagerank",
-    "importance": 0.009100311435759068
-  },
-  {
-    "feature": "device_betweenness",
-    "importance": 0.008838992565870285
-  },
-  {
-    "feature": "failed_attempts",
-    "importance": 0.008627062663435936
-  },
-  {
-    "feature": "merchant_community_size",
-    "importance": 0.008620905689895153
-  },
-  {
-    "feature": "user_pagerank",
-    "importance": 0.008392547257244587
+    "importance": 0.02226174995303154
   },
   {
     "feature": "device_risk",
-    "importance": 0.008137069642543793
+    "importance": 0.01913643255829811
   },
   {
-    "feature": "community_concentration_risk",
-    "importance": 0.007657412905246019
+    "feature": "merchant_transaction_count",
+    "importance": 0.018169576302170753
   },
   {
-    "feature": "pin_attempts",
-    "importance": 0.007490444462746382
+    "feature": "merchant_user_count",
+    "importance": 0.014930143021047115
   },
   {
-    "feature": "user_device_count",
-    "importance": 0.007248274981975555
+    "feature": "merchant_pagerank",
+    "importance": 0.014198687858879566
   },
   {
-    "feature": "impossible_travel",
-    "importance": 0.0065661147236824036
+    "feature": "merchant_device_count",
+    "importance": 0.013106689788401127
   },
   {
-    "feature": "user_merchant_count",
-    "importance": 0.006123134400695562
+    "feature": "merchant_network_risk",
+    "importance": 0.01181854959577322
   },
   {
-    "feature": "night_transaction",
-    "importance": 0.0049751149490475655
+    "feature": "merchant_degree_centrality",
+    "importance": 0.011801974847912788
   },
   {
-    "feature": "cold_start_flag",
-    "importance": 0.0
+    "feature": "merchant_betweenness",
+    "importance": 0.011107567697763443
   },
   {
-    "feature": "peer_baseline_used",
-    "importance": 0.0
+    "feature": "avg_daily_spend",
+    "importance": 0.009773054160177708
   },
   {
-    "feature": "baseline_confidence",
-    "importance": 0.0
+    "feature": "merchant_risk",
+    "importance": 0.009243432432413101
   },
   {
-    "feature": "high_amount_flag",
-    "importance": 0.0
+    "feature": "session_risk",
+    "importance": 0.009050119668245316
+  },
+  {
+    "feature": "merchant_community_size",
+    "importance": 0.00842935312539339
   },
   {
     "feature": "very_high_amount_flag",
+    "importance": 0.008268297649919987
+  },
+  {
+    "feature": "device_trust_score",
+    "importance": 0.007682328578084707
+  },
+  {
+    "feature": "user_degree_centrality",
+    "importance": 0.006830609403550625
+  },
+  {
+    "feature": "hour",
+    "importance": 0.006589784286916256
+  },
+  {
+    "feature": "device_user_count",
+    "importance": 0.006083220709115267
+  },
+  {
+    "feature": "behavioral_risk",
+    "importance": 0.0059057241305708885
+  },
+  {
+    "feature": "user_device_count",
+    "importance": 0.005813798867166042
+  },
+  {
+    "feature": "high_amount_flag",
+    "importance": 0.005713446531444788
+  },
+  {
+    "feature": "user_community_size",
+    "importance": 0.005668666213750839
+  },
+  {
+    "feature": "merchant_category_risk",
+    "importance": 0.005255663301795721
+  },
+  {
+    "feature": "device_transaction_count",
+    "importance": 0.0048215799033641815
+  },
+  {
+    "feature": "device_pagerank",
+    "importance": 0.004790845327079296
+  },
+  {
+    "feature": "shared_device_risk",
+    "importance": 0.004661352839320898
+  },
+  {
+    "feature": "user_merchant_count",
+    "importance": 0.0045669726096093655
+  },
+  {
+    "feature": "amount_ratio",
+    "importance": 0.0045357197523117065
+  },
+  {
+    "feature": "device_community_size",
+    "importance": 0.004510368220508099
+  },
+  {
+    "feature": "pin_attempts",
+    "importance": 0.004491740837693214
+  },
+  {
+    "feature": "transactions_10min",
+    "importance": 0.004430538509041071
+  },
+  {
+    "feature": "community_concentration_risk",
+    "importance": 0.004048964474350214
+  },
+  {
+    "feature": "account_tenure_risk",
+    "importance": 0.00402863509953022
+  },
+  {
+    "feature": "device_betweenness",
+    "importance": 0.0038867478724569082
+  },
+  {
+    "feature": "device_merchant_count",
+    "importance": 0.003802106948569417
+  },
+  {
+    "feature": "user_transaction_count",
+    "importance": 0.003720454405993223
+  },
+  {
+    "feature": "user_betweenness",
+    "importance": 0.0037014195695519447
+  },
+  {
+    "feature": "account_age_days",
+    "importance": 0.0036888024769723415
+  },
+  {
+    "feature": "cold_start_flag",
+    "importance": 0.0036694223526865244
+  },
+  {
+    "feature": "device_degree_centrality",
+    "importance": 0.003656907705590129
+  },
+  {
+    "feature": "failed_attempts",
+    "importance": 0.0036322155501693487
+  },
+  {
+    "feature": "peer_baseline_used",
+    "importance": 0.003605017438530922
+  },
+  {
+    "feature": "user_pagerank",
+    "importance": 0.0035674571990966797
+  },
+  {
+    "feature": "night_transaction",
+    "importance": 0.003337397240102291
+  },
+  {
+    "feature": "travel_time_hours",
+    "importance": 0.003278697608038783
+  },
+  {
+    "feature": "cashout_channel_risk",
+    "importance": 0.0029180331621319056
+  },
+  {
+    "feature": "new_device",
+    "importance": 0.002154318615794182
+  },
+  {
+    "feature": "baseline_confidence",
     "importance": 0.0
   },
   {
@@ -204,11 +224,11 @@
     "importance": 0.0
   },
   {
-    "feature": "device_user_count",
+    "feature": "impossible_travel",
     "importance": 0.0
   },
   {
-    "feature": "shared_device_risk",
+    "feature": "online_channel_risk",
     "importance": 0.0
   }
 ]

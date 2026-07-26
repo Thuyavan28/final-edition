@@ -1,0 +1,68 @@
+{
+  "config": {
+    "seed": 42,
+    "output_dir": "data\\external",
+    "refresh": true,
+    "download": false,
+    "chunk_size": 500000,
+    "paysim_max_fraud": 1000,
+    "paysim_max_nonfraud": 4000,
+    "ulb_max_fraud": 1000,
+    "ulb_max_nonfraud": 5000,
+    "ibm_card_max_fraud": 5000,
+    "ibm_card_max_nonfraud": 20000,
+    "amlsim_max_fraud": 2500,
+    "amlsim_max_nonfraud": 10000
+  },
+  "sources": [
+    {
+      "name": "PaySim",
+      "rows": 4442,
+      "fraud_rows": 442,
+      "nonfraud_rows": 4000,
+      "fraud_rate": 0.0995047276001801
+    },
+    {
+      "name": "ULB Credit Card Fraud",
+      "rows": 5492,
+      "fraud_rows": 492,
+      "nonfraud_rows": 5000,
+      "fraud_rate": 0.08958485069191552
+    },
+    {
+      "name": "IBM Credit Card Transactions",
+      "rows": 25000,
+      "fraud_rows": 5000,
+      "nonfraud_rows": 20000,
+      "fraud_rate": 0.2,
+      "source_rows": 24386900,
+      "source_fraud_rows": 29757,
+      "source_nonfraud_rows": 24357143
+    },
+    {
+      "name": "IBM AMLSim",
+      "rows": 11719,
+      "fraud_rows": 1719,
+      "nonfraud_rows": 10000,
+      "fraud_rate": 0.1466848707227579,
+      "source_rows": 1323234,
+      "source_fraud_rows": 1719,
+      "source_nonfraud_rows": 1321515
+    }
+  ],
+  "rows": 46653,
+  "fraud_rows": 7653,
+  "fraud_rate": 0.1640408976914668,
+  "sampling_strategy": "all eligible fraud up to source caps plus deterministic legitimate samples; raw labels are not used as model features",
+  "files": {
+    "paysim:PS_20174392719_1491204439457_log.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealaxi\\paysim1\\versions\\2\\PS_20174392719_1491204439457_log.csv",
+    "ulb_creditcard:creditcard.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\mlg-ulb\\creditcardfraud\\versions\\3\\creditcard.csv",
+    "ibm_credit_card:credit_card_transactions-ibm_v2.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealtman2019\\credit-card-transactions\\versions\\8\\credit_card_transactions-ibm_v2.csv",
+    "ibm_credit_card:sd254_cards.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealtman2019\\credit-card-transactions\\versions\\8\\sd254_cards.csv",
+    "ibm_credit_card:sd254_users.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealtman2019\\credit-card-transactions\\versions\\8\\sd254_users.csv",
+    "ibm_amlsim:transactions.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\anshankul\\ibm-amlsim-example-dataset\\versions\\1\\transactions.csv",
+    "ibm_amlsim:accounts.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\anshankul\\ibm-amlsim-example-dataset\\versions\\1\\accounts.csv",
+    "ibm_amlsim:alerts.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\anshankul\\ibm-amlsim-example-dataset\\versions\\1\\alerts.csv"
+  },
+  "cached": false
+}

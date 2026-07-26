@@ -1,0 +1,490 @@
+{
+  "xgboost": {
+    "accuracy": 0.9547986832109395,
+    "balanced_accuracy": 0.886065629442043,
+    "precision": 0.9136150234741784,
+    "recall": 0.7859450726978998,
+    "f1": 0.8449848024316109,
+    "f2": 0.8085424630214393,
+    "roc_auc": 0.9807967903282927,
+    "pr_auc": 0.9277346780129168,
+    "false_positive_rate": 0.013813813813813814,
+    "false_negative_rate": 0.21405492730210016,
+    "specificity": 0.9861861861861861,
+    "threshold": 0.825,
+    "confusion_matrix": {
+      "tn": 6568,
+      "fp": 92,
+      "fn": 265,
+      "tp": 973
+    }
+  },
+  "autoencoder": {
+    "accuracy": 0.8380602684223855,
+    "balanced_accuracy": 0.5219108850368948,
+    "precision": 0.39378238341968913,
+    "recall": 0.061389337641357025,
+    "f1": 0.10621942697414395,
+    "f2": 0.0738581146744412,
+    "roc_auc": 0.6175221465407249,
+    "pr_auc": 0.22800056331307858,
+    "false_positive_rate": 0.01756756756756757,
+    "false_negative_rate": 0.938610662358643,
+    "specificity": 0.9824324324324324,
+    "threshold": 0.61,
+    "confusion_matrix": {
+      "tn": 6543,
+      "fp": 117,
+      "fn": 1162,
+      "tp": 76
+    }
+  },
+  "graph": {
+    "accuracy": 0.9079513800962269,
+    "balanced_accuracy": 0.7445223090618891,
+    "precision": 0.8438761776581427,
+    "recall": 0.5064620355411955,
+    "f1": 0.6330136294800606,
+    "f2": 0.5504828797190519,
+    "roc_auc": 0.9314258321326172,
+    "pr_auc": 0.7905334948073364,
+    "false_positive_rate": 0.017417417417417418,
+    "false_negative_rate": 0.49353796445880455,
+    "specificity": 0.9825825825825826,
+    "threshold": 0.7849999999999999,
+    "confusion_matrix": {
+      "tn": 6544,
+      "fp": 116,
+      "fn": 611,
+      "tp": 627
+    }
+  },
+  "classical_svm": {
+    "accuracy": 0.8561661180045581,
+    "balanced_accuracy": 0.5556627710101054,
+    "precision": 0.7684210526315789,
+    "recall": 0.11793214862681745,
+    "f1": 0.20448179271708683,
+    "f2": 0.14196810579541036,
+    "roc_auc": 0.8491377281966944,
+    "pr_auc": 0.5543332217738242,
+    "false_positive_rate": 0.006606606606606606,
+    "false_negative_rate": 0.8820678513731826,
+    "specificity": 0.9933933933933934,
+    "threshold": 0.8599999999999999,
+    "confusion_matrix": {
+      "tn": 6616,
+      "fp": 44,
+      "fn": 1092,
+      "tp": 146
+    }
+  },
+  "quantum": {
+    "accuracy": 0.8532539883514814,
+    "balanced_accuracy": 0.5634713065246183,
+    "precision": 0.6457564575645757,
+    "recall": 0.14135702746365106,
+    "f1": 0.23194168323392975,
+    "f2": 0.1675282404748229,
+    "roc_auc": 0.8574305525234442,
+    "pr_auc": 0.5249548692656442,
+    "false_positive_rate": 0.014414414414414415,
+    "false_negative_rate": 0.8586429725363489,
+    "specificity": 0.9855855855855856,
+    "threshold": 0.7699999999999999,
+    "confusion_matrix": {
+      "tn": 6564,
+      "fp": 96,
+      "fn": 1063,
+      "tp": 175
+    }
+  },
+  "rules": {
+    "accuracy": 0.8616105343124841,
+    "balanced_accuracy": 0.5766463151358143,
+    "precision": 0.7843137254901961,
+    "recall": 0.16155088852988692,
+    "f1": 0.2679169457468185,
+    "f2": 0.19204916458613405,
+    "roc_auc": 0.7394453419493807,
+    "pr_auc": 0.45025161905261124,
+    "false_positive_rate": 0.008258258258258258,
+    "false_negative_rate": 0.8384491114701131,
+    "specificity": 0.9917417417417418,
+    "threshold": 0.5099999999999999,
+    "confusion_matrix": {
+      "tn": 6605,
+      "fp": 55,
+      "fn": 1038,
+      "tp": 200
+    }
+  },
+  "core_fusion": {
+    "accuracy": 0.9545454545454546,
+    "balanced_accuracy": 0.8855866771456432,
+    "precision": 0.9126760563380282,
+    "recall": 0.7851373182552503,
+    "f1": 0.8441163699522363,
+    "f2": 0.8077114841283032,
+    "roc_auc": 0.978374497275951,
+    "pr_auc": 0.9131294375505268,
+    "false_positive_rate": 0.013963963963963964,
+    "false_negative_rate": 0.2148626817447496,
+    "specificity": 0.9860360360360361,
+    "threshold": 0.9249999999999999,
+    "confusion_matrix": {
+      "tn": 6567,
+      "fp": 93,
+      "fn": 266,
+      "tp": 972
+    }
+  },
+  "full_fusion": {
+    "accuracy": 0.9536591542162572,
+    "balanced_accuracy": 0.8761834936713773,
+    "precision": 0.9282907662082515,
+    "recall": 0.7633279483037156,
+    "f1": 0.8377659574468085,
+    "f2": 0.7914572864321608,
+    "roc_auc": 0.9778652238668393,
+    "pr_auc": 0.9160634301009405,
+    "false_positive_rate": 0.01096096096096096,
+    "false_negative_rate": 0.23667205169628433,
+    "specificity": 0.989039039039039,
+    "threshold": 0.9349999999999999,
+    "confusion_matrix": {
+      "tn": 6587,
+      "fp": 73,
+      "fn": 293,
+      "tp": 945
+    }
+  },
+  "shadow_fusion": {
+    "accuracy": 0.9536591542162572,
+    "balanced_accuracy": 0.8761834936713773,
+    "precision": 0.9282907662082515,
+    "recall": 0.7633279483037156,
+    "f1": 0.8377659574468085,
+    "f2": 0.7914572864321608,
+    "roc_auc": 0.9784864428240841,
+    "pr_auc": 0.9157392985289504,
+    "false_positive_rate": 0.01096096096096096,
+    "false_negative_rate": 0.23667205169628433,
+    "specificity": 0.989039039039039,
+    "threshold": 0.9349999999999999,
+    "confusion_matrix": {
+      "tn": 6587,
+      "fp": 73,
+      "fn": 293,
+      "tp": 945
+    }
+  },
+  "fusion": {
+    "accuracy": 0.9536591542162572,
+    "balanced_accuracy": 0.8761834936713773,
+    "precision": 0.9282907662082515,
+    "recall": 0.7633279483037156,
+    "f1": 0.8377659574468085,
+    "f2": 0.7914572864321608,
+    "roc_auc": 0.9784864428240841,
+    "pr_auc": 0.9157392985289504,
+    "false_positive_rate": 0.01096096096096096,
+    "false_negative_rate": 0.23667205169628433,
+    "specificity": 0.989039039039039,
+    "threshold": 0.9349999999999999,
+    "confusion_matrix": {
+      "tn": 6587,
+      "fp": 73,
+      "fn": 293,
+      "tp": 945
+    }
+  },
+  "fraud_type_classifier": {
+    "accuracy": 0.9935379644588045,
+    "macro_f1": 0.9798466707072846,
+    "classes": [
+      "ACCOUNT_TAKEOVER",
+      "CARD_FRAUD",
+      "IDENTITY_THEFT",
+      "MERCHANT_FRAUD",
+      "MONEY_MULE",
+      "UPI_FRAUD"
+    ],
+    "test_rows": 1238
+  },
+  "dataset": {
+    "name": "QuantumBank Multi-Dataset Fraud Training Corpus v4",
+    "basis": "Existing QuantumBank synthetic banking dataset plus mapped PaySim, ULB Credit Card Fraud, IBM Credit Card Transactions, and IBM AMLSim samples",
+    "external_adapters": [
+      "PaySim",
+      "ULB Credit Card Fraud",
+      "IBM Credit Card Transactions",
+      "IBM AMLSim"
+    ],
+    "rows": 52653,
+    "fraud_rows": 8254,
+    "fraud_rate": 0.1567621977855013,
+    "uploaded_rows_retained": 1600,
+    "augmented_rows": 4400,
+    "external_rows": 46653,
+    "external_summary": {
+      "config": {
+        "seed": 42,
+        "output_dir": "data\\external",
+        "refresh": false,
+        "download": false,
+        "chunk_size": 500000,
+        "paysim_max_fraud": 1000,
+        "paysim_max_nonfraud": 4000,
+        "ulb_max_fraud": 1000,
+        "ulb_max_nonfraud": 5000,
+        "ibm_card_max_fraud": 5000,
+        "ibm_card_max_nonfraud": 20000,
+        "amlsim_max_fraud": 2500,
+        "amlsim_max_nonfraud": 10000
+      },
+      "sources": [
+        {
+          "name": "PaySim",
+          "rows": 4442,
+          "fraud_rows": 442,
+          "nonfraud_rows": 4000,
+          "fraud_rate": 0.0995047276001801
+        },
+        {
+          "name": "ULB Credit Card Fraud",
+          "rows": 5492,
+          "fraud_rows": 492,
+          "nonfraud_rows": 5000,
+          "fraud_rate": 0.08958485069191552
+        },
+        {
+          "name": "IBM Credit Card Transactions",
+          "rows": 25000,
+          "fraud_rows": 5000,
+          "nonfraud_rows": 20000,
+          "fraud_rate": 0.2,
+          "source_rows": 24386900,
+          "source_fraud_rows": 29757,
+          "source_nonfraud_rows": 24357143
+        },
+        {
+          "name": "IBM AMLSim",
+          "rows": 11719,
+          "fraud_rows": 1719,
+          "nonfraud_rows": 10000,
+          "fraud_rate": 0.1466848707227579,
+          "source_rows": 1323234,
+          "source_fraud_rows": 1719,
+          "source_nonfraud_rows": 1321515
+        }
+      ],
+      "rows": 46653,
+      "fraud_rows": 7653,
+      "fraud_rate": 0.1640408976914668,
+      "sampling_strategy": "all eligible fraud up to source caps plus deterministic legitimate samples; raw labels are not used as model features",
+      "files": {
+        "paysim:PS_20174392719_1491204439457_log.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealaxi\\paysim1\\versions\\2\\PS_20174392719_1491204439457_log.csv",
+        "ulb_creditcard:creditcard.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\mlg-ulb\\creditcardfraud\\versions\\3\\creditcard.csv",
+        "ibm_credit_card:credit_card_transactions-ibm_v2.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealtman2019\\credit-card-transactions\\versions\\8\\credit_card_transactions-ibm_v2.csv",
+        "ibm_credit_card:sd254_cards.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealtman2019\\credit-card-transactions\\versions\\8\\sd254_cards.csv",
+        "ibm_credit_card:sd254_users.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\ealtman2019\\credit-card-transactions\\versions\\8\\sd254_users.csv",
+        "ibm_amlsim:transactions.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\anshankul\\ibm-amlsim-example-dataset\\versions\\1\\transactions.csv",
+        "ibm_amlsim:accounts.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\anshankul\\ibm-amlsim-example-dataset\\versions\\1\\accounts.csv",
+        "ibm_amlsim:alerts.csv": "C:\\Users\\thuya\\.cache\\kagglehub\\datasets\\anshankul\\ibm-amlsim-example-dataset\\versions\\1\\alerts.csv"
+      },
+      "cached": true,
+      "included": true
+    },
+    "train_rows": 36857,
+    "validation_rows": 7898,
+    "test_rows": 7898,
+    "class_imbalance_strategy": "stratified splits, source-capped external negative sampling, class-weighted classifiers, scale_pos_weight for XGBoost, fraud-enriched quantum/SVM samples",
+    "leakage_controls": "Raw labels are used only as targets; graph cache is fit on the training split and reused for validation/test; validation selects thresholds and fusion only, test remains held out."
+  },
+  "xgboost_hyperparameter_search": {
+    "selected_params": {
+      "n_estimators": 300,
+      "max_depth": 6,
+      "learning_rate": 0.055,
+      "subsample": 0.82,
+      "colsample_bytree": 0.9,
+      "min_child_weight": 2,
+      "reg_lambda": 2.4,
+      "reg_alpha": 0.08
+    },
+    "selection_score": 0.918852069082111,
+    "scale_pos_weight": 5.378850813430253,
+    "sample_rows": 14000,
+    "cv_results": [
+      {
+        "params": {
+          "n_estimators": 360,
+          "max_depth": 5,
+          "learning_rate": 0.045,
+          "subsample": 0.86,
+          "colsample_bytree": 0.86,
+          "min_child_weight": 2,
+          "reg_lambda": 2.0,
+          "reg_alpha": 0.12
+        },
+        "fold_scores": [
+          0.9147735018150673,
+          0.9106462495012801,
+          0.9224071621561201
+        ],
+        "mean_selection_score": 0.9159423044908225
+      },
+      {
+        "params": {
+          "n_estimators": 430,
+          "max_depth": 4,
+          "learning_rate": 0.035,
+          "subsample": 0.9,
+          "colsample_bytree": 0.82,
+          "min_child_weight": 3,
+          "reg_lambda": 3.0,
+          "reg_alpha": 0.18
+        },
+        "fold_scores": [
+          0.8989382039980853,
+          0.896529487675924,
+          0.9170120831019029
+        ],
+        "mean_selection_score": 0.904159924925304
+      },
+      {
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 6,
+          "learning_rate": 0.055,
+          "subsample": 0.82,
+          "colsample_bytree": 0.9,
+          "min_child_weight": 2,
+          "reg_lambda": 2.4,
+          "reg_alpha": 0.08
+        },
+        "fold_scores": [
+          0.918370881554733,
+          0.9118814966017046,
+          0.9263038290898957
+        ],
+        "mean_selection_score": 0.918852069082111
+      }
+    ]
+  },
+  "fusion_design": {
+    "method": "two-stage weighted stacking meta-learner",
+    "core_order": [
+      "xgboost",
+      "autoencoder",
+      "graph",
+      "rules"
+    ],
+    "full_order": [
+      "xgboost",
+      "autoencoder",
+      "graph",
+      "classical_svm",
+      "quantum",
+      "rules"
+    ],
+    "core_weights": {
+      "xgboost": 0.6915573394947321,
+      "autoencoder": 0.12388062927658768,
+      "graph": 0.13884710728827632,
+      "rules": 0.04571492394040388
+    },
+    "full_weights": {
+      "xgboost": 0.6278939211680629,
+      "autoencoder": 0.10982306951267574,
+      "graph": 0.15669282886019983,
+      "classical_svm": 0.05291486834415233,
+      "quantum": 0.04133548183667913,
+      "rules": 0.011339830278230179
+    },
+    "shadow_invocation_rate": 0.28133704735376047,
+    "shadow_trigger": "QSVC runs only for model disagreement, ambiguous core risk, or very-high-value transactions"
+  },
+  "policy_thresholds": {
+    "medium": 0.3,
+    "high": 0.75,
+    "critical": 0.9
+  },
+  "decision_threshold": 0.9349999999999999,
+  "previous_model_comparison": {
+    "previous_dataset": {
+      "name": "QuantumBank Synthetic Banking Dataset v3",
+      "basis": "1,600 uploaded MVP records plus controlled scenarios derived from the supplied business rules",
+      "external_adapters": [
+        "PaySim",
+        "Kaggle Credit Card Fraud"
+      ],
+      "rows": 6000,
+      "fraud_rows": 601,
+      "fraud_rate": 0.10016666666666667,
+      "uploaded_rows_retained": 1600,
+      "augmented_rows": 4400,
+      "train_rows": 4200,
+      "validation_rows": 900,
+      "test_rows": 900,
+      "class_imbalance_strategy": "stratified splits, class-weighted classifiers, fraud-enriched quantum/SVM samples; no OTP/biometric target leakage"
+    },
+    "previous_trained_at": "2026-07-24T18:29:36.620087+00:00",
+    "fusion_old_vs_new": {
+      "accuracy": {
+        "old": 0.9744444444444444,
+        "new": 0.9536591542162572,
+        "delta": -0.020785290228187203
+      },
+      "precision": {
+        "old": 0.958904109589041,
+        "new": 0.9282907662082515,
+        "delta": -0.03061334338078958
+      },
+      "recall": {
+        "old": 0.7777777777777778,
+        "new": 0.7633279483037156,
+        "delta": -0.014449829474062148
+      },
+      "f1": {
+        "old": 0.8588957055214724,
+        "new": 0.8377659574468085,
+        "delta": -0.021129748074663945
+      },
+      "roc_auc": {
+        "old": 0.9681069958847737,
+        "new": 0.9784864428240841,
+        "delta": 0.010379446939310477
+      },
+      "pr_auc": {
+        "old": 0.8795981680868752,
+        "new": 0.9157392985289504,
+        "delta": 0.03614113044207523
+      },
+      "false_positive_rate": {
+        "old": 0.003703703703703704,
+        "new": 0.01096096096096096,
+        "delta": 0.007257257257257257
+      },
+      "false_negative_rate": {
+        "old": 0.2222222222222222,
+        "new": 0.23667205169628433,
+        "delta": 0.01444982947406212
+      }
+    },
+    "comparison_note": "Old metrics come from the previous saved model report; the new model is evaluated on the expanded multi-dataset holdout, so deltas are directional rather than a same-test-set SLA."
+  },
+  "trained_at": "2026-07-26T13:59:52.295070+00:00",
+  "latency": {
+    "measured_local_classical_ms_per_transaction": 2.115510999574326,
+    "measured_local_with_quantum_ms_per_transaction": 2.378233000054024,
+    "target_sla_ms": {
+      "rule_engine": 5,
+      "classical_pipeline": 45,
+      "decision": 5,
+      "llm_async": 2000
+    },
+    "disclosure": "Local single-process benchmark; not a production load test."
+  }
+}
