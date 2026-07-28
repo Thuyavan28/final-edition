@@ -158,3 +158,5 @@ Read:
 3. `reports/08_HACKATHON_DEMO_SCRIPT.md`
 4. `reports/09_JUDGE_QA.md`
 5. `reports/10_REQUIREMENT_TRACEABILITY.md`
+
+final-edition

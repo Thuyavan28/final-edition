@@ -26,8 +26,12 @@ SCENARIOS = [
     "impossible_travel",
     "fraud_ring",
     "night_large",
+    "synthetic_id_fraud",
+    "card_not_present",
+    "friendly_fraud",
+    "account_mule",
 ]
-SCENARIO_PROBABILITIES = [0.68, 0.08, 0.07, 0.05, 0.035, 0.035, 0.02, 0.02, 0.01]
+SCENARIO_PROBABILITIES = [0.585, 0.07, 0.06, 0.05, 0.04, 0.04, 0.025, 0.025, 0.02, 0.03, 0.025, 0.015, 0.015]
 
 
 def _distance(home: str, transaction_city: str, rng: np.random.Generator) -> float:
@@ -165,6 +169,46 @@ def generate_enhanced_dataset(original_path: Path, output_path: Path, rows: int 
             otp_status = "VERIFIED"
             biometric_status = "VERIFIED"
             is_fraud_probability = 0.28
+        elif scenario == "synthetic_id_fraud":
+            new_device = 1
+            trusted = float(rng.uniform(0.02, 0.2))
+            amount_ratio = float(rng.uniform(0.5, 3))
+            merchant_risk = float(rng.uniform(0.1, 0.4))
+            account_age_days_new = int(rng.integers(5, 30))
+            failed_attempts = int(rng.integers(0, 1))
+            ip_risk = float(rng.uniform(0.3, 0.7))
+            session_risk = float(rng.uniform(0.4, 0.8))
+            is_fraud_probability = 0.85
+            otp_status = str(rng.choice(["VERIFIED", "FAILED"], p=[0.4, 0.6]))
+        elif scenario == "card_not_present":
+            amount_ratio = float(rng.uniform(2, 20))
+            merchant_risk = float(rng.uniform(0.5, 0.95))
+            session_risk = float(rng.uniform(0.5, 0.9))
+            ip_risk = float(rng.uniform(0.4, 0.8))
+            new_device = int(rng.binomial(1, 0.4))
+            trusted = float(rng.uniform(0.1, 0.5) if new_device else rng.uniform(0.5, 0.8))
+            is_fraud_probability = 0.75
+            otp_status = str(rng.choice(["VERIFIED", "FAILED", "TIMEOUT"], p=[0.3, 0.5, 0.2]))
+        elif scenario == "friendly_fraud":
+            amount_ratio = float(rng.uniform(1, 5))
+            merchant_risk = float(rng.uniform(0.1, 0.3))
+            session_risk = float(rng.uniform(0.05, 0.2))
+            ip_risk = float(rng.uniform(0.05, 0.15))
+            new_device = 0
+            trusted = float(rng.uniform(0.8, 1.0))
+            is_fraud_probability = 0.40
+            otp_status = "VERIFIED"
+            biometric_status = "VERIFIED"
+        elif scenario == "account_mule":
+            amount_ratio = float(rng.uniform(0.3, 2))
+            tx10 = int(rng.integers(2, 8))
+            tx1h = int(rng.integers(6, 20))
+            merchant_risk = float(rng.uniform(0.2, 0.6))
+            session_risk = float(rng.uniform(0.2, 0.5))
+            new_device = 0
+            trusted = float(rng.uniform(0.7, 1.0))
+            is_fraud_probability = 0.70
+            otp_status = "VERIFIED"
 
         is_fraud = int(rng.random() < is_fraud_probability)
         amount = float(np.clip(avg * amount_ratio, 20, 500000))

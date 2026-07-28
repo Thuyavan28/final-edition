@@ -5,9 +5,11 @@ from sklearn.metrics import (
     accuracy_score,
     average_precision_score,
     balanced_accuracy_score,
+    brier_score_loss,
     confusion_matrix,
     f1_score,
     fbeta_score,
+    matthews_corrcoef,
     precision_score,
     recall_score,
     roc_auc_score,
@@ -30,6 +32,8 @@ def metric_set(y_true: np.ndarray, scores: np.ndarray, threshold: float) -> dict
         "false_positive_rate": float(fp / max(fp + tn, 1)),
         "false_negative_rate": float(fn / max(fn + tp, 1)),
         "specificity": float(tn / max(tn + fp, 1)),
+        "matthews_corrcoef": float(matthews_corrcoef(y_true, predictions)),
+        "brier_score": float(brier_score_loss(y_true, np.clip(scores, 0, 1))),
         "threshold": float(threshold),
         "confusion_matrix": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
     }
@@ -49,7 +53,8 @@ def choose_threshold(y_true: np.ndarray, scores: np.ndarray) -> float:
         precision = precision_score(y_true, predictions, zero_division=0)
         f2 = fbeta_score(y_true, predictions, beta=2, zero_division=0)
         fpr = float(((predictions == 1) & (y_true == 0)).sum() / max((y_true == 0).sum(), 1))
-        utility = 0.40 * f2 + 0.30 * recall + 0.15 * precision - 0.25 * fpr
+        mcc = matthews_corrcoef(y_true, predictions.astype(int))
+        utility = 0.35 * f2 + 0.25 * recall + 0.15 * precision - 0.15 * fpr + 0.10 * max(mcc, 0)
         if utility > best_utility:
             best_utility = utility
             best_threshold = float(threshold)

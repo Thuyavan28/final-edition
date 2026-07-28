@@ -9,3 +9,6 @@ frontend/dist/
 runtime/
 *.db
 .opencode/
+
+data/processed/
+*.csv
